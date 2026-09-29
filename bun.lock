@@ -1,0 +1,18 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 0,
+  "workspaces": {
+    "": {
+      "name": "frexity.com",
+      "dependencies": {
+        "prettier": "3.1.0",
+        "prettier-plugin-tailwindcss": "0.5.9",
+      },
+    },
+  },
+  "packages": {
+    "prettier": ["prettier@3.1.0", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-TQLvXjq5IAibjh8EpBIkNKxO749UEWABoiIZehEPiY4GNpVdhaFKqSTu+QrlU6D2dPAfubRmtJTi4K4YkQ5eXw=="],
+
+    "prettier-plugin-tailwindcss": ["prettier-plugin-tailwindcss@0.5.9", "", {}, "sha512-9x3t1s2Cjbut2QiP+O0mDqV3gLXTe2CgRlQDgucopVkUdw26sQi53p/q4qvGxMLBDfk/dcTV57Aa/zYwz9l8Ew=="],
+  }
+}

@@ -1,626 +1,1472 @@
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <title>Frexity.com</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frexity — Micro software studio</title>
+    <meta
+      name="description"
+      content="Frexity is a micro software studio in Hong Kong specializing in Ruby on Rails and React / React Native (TypeScript)."
+    />
+    <meta name="theme-color" content="#0a090a" />
+    <meta property="og:title" content="Frexity — Micro software studio" />
+    <meta
+      property="og:description"
+      content="Ruby on Rails & React / React Native (TypeScript). Built in Hong Kong."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ec4899'/%3E%3Cpath d='M22 50V20a6 6 0 0 1 6-6h14v8H31v6h10v8H31v14z' fill='%230a090a'/%3E%3C/svg%3E"
+    />
+
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Signika:wght@600&display=swap"
+      rel="stylesheet"
+    />
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
+              serif: ['"Instrument Serif"', 'ui-serif', 'serif'],
+            },
+            colors: {
+              ink: '#0a090a',
+              paper: '#f6eef2',
+              muted: '#8c8189',
+            },
+          },
+        },
+      }
+    </script>
 
-    <style
-      data-href="https://fonts.googleapis.com/css2?family=Signika:wght@400;600&display=swap"
-    >
-      @font-face {
-        font-family: 'Signika';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/signika/v20/vEFO2_JTCgwQ5ejvMV0O96D01E8J0tJXHJbF.woff)
-          format('woff');
+    <style>
+      :root {
+        --bg: #0a090a;
+        --fg: #f6eef2;
+        --muted: #8c8189;
+        --line: rgba(255, 255, 255, 0.08);
+        --hot: #ec4899;
+        --brand: #be185d;
+        --deep: #831843;
+        --soft: #f9a8d4;
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
       }
-      @font-face {
-        font-family: 'Signika';
-        font-style: normal;
-        font-weight: 600;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/signika/v20/vEFO2_JTCgwQ5ejvMV0O96D01E8J0tKJG5bF.woff)
-          format('woff');
+
+      html {
+        background: var(--bg);
+        color: var(--fg);
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
       }
-      @font-face {
-        font-family: 'Signika';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/signika/v20/vEFR2_JTCgwQ5ejvG14mBlprZ0gk0w.woff2)
-          format('woff2');
-        unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169,
-          U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+
+      ::selection {
+        background: var(--hot);
+        color: var(--bg);
       }
-      @font-face {
-        font-family: 'Signika';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/signika/v20/vEFR2_JTCgwQ5ejvG18mBlprZ0gk0w.woff2)
-          format('woff2');
-        unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB,
-          U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+
+      body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        pointer-events: none;
+        opacity: 0.06;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
-      @font-face {
-        font-family: 'Signika';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/signika/v20/vEFR2_JTCgwQ5ejvG1EmBlprZ0g.woff2)
-          format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
-          U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193,
-          U+2212, U+2215, U+FEFF, U+FFFD;
+
+      section[id] {
+        scroll-margin-top: 5rem;
       }
-      @font-face {
-        font-family: 'Signika';
-        font-style: normal;
-        font-weight: 600;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/signika/v20/vEFR2_JTCgwQ5ejvG14mBlprZ0gk0w.woff2)
-          format('woff2');
-        unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169,
-          U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9, U+20AB;
+
+      /* Hero */
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(
+          ellipse 80% 70% at 70% 30%,
+          #000 20%,
+          transparent 75%
+        );
       }
-      @font-face {
-        font-family: 'Signika';
-        font-style: normal;
-        font-weight: 600;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/signika/v20/vEFR2_JTCgwQ5ejvG18mBlprZ0gk0w.woff2)
-          format('woff2');
-        unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB,
-          U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+
+      .blob {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(90px);
+        will-change: transform;
+        animation: drift 20s ease-in-out infinite alternate;
       }
-      @font-face {
-        font-family: 'Signika';
-        font-style: normal;
-        font-weight: 600;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/signika/v20/vEFR2_JTCgwQ5ejvG1EmBlprZ0g.woff2)
-          format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
-          U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193,
-          U+2212, U+2215, U+FEFF, U+FFFD;
+
+      @keyframes drift {
+        to {
+          transform: translate3d(-5rem, 4rem, 0) scale(1.12);
+        }
+      }
+
+      .wordmark {
+        font-weight: 800;
+        font-size: clamp(4.5rem, 22vw, 22rem);
+        line-height: 0.8;
+        letter-spacing: -0.055em;
+        background: linear-gradient(
+          180deg,
+          #fff 5%,
+          var(--soft) 50%,
+          var(--hot) 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      @media (max-width: 767px) {
+        .wordmark {
+          font-size: 25vw;
+        }
+      }
+
+      .spin {
+        animation: spin 28s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .pulse-dot {
+        position: relative;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 9999px;
+        background: #4ade80;
+      }
+
+      .pulse-dot::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: inherit;
+        animation: ping 2.4s var(--ease) infinite;
+      }
+
+      @keyframes ping {
+        75%,
+        100% {
+          transform: scale(2.6);
+          opacity: 0;
+        }
+      }
+
+      /* Crossing tapes */
+      .tape {
+        position: absolute;
+        left: -5%;
+        width: 110%;
+        top: calc(50% - 1.9rem);
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .tape-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 48s linear infinite;
+      }
+
+      .tape-reverse .tape-track {
+        animation-direction: reverse;
+      }
+
+      @keyframes marquee {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Project cards */
+      .card {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        height: 100%;
+        padding: 1.25rem;
+        border-radius: 1.75rem;
+        background: #121012;
+        border: 1px solid var(--line);
+        overflow: hidden;
+        transition: border-color 0.4s var(--ease);
+      }
+
+      .card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        opacity: 0;
+        background: radial-gradient(
+          520px circle at var(--x, 50%) var(--y, 0%),
+          rgba(236, 72, 153, 0.18),
+          transparent 45%
+        );
+        transition: opacity 0.4s var(--ease);
+      }
+
+      .card:hover,
+      .card:focus-visible {
+        border-color: rgba(236, 72, 153, 0.5);
+        outline: none;
+      }
+
+      .card:hover::before,
+      .card:focus-visible::before {
+        opacity: 1;
+      }
+
+      .card-visual {
+        position: relative;
+        display: grid;
+        place-items: center;
+        flex: 1;
+        min-height: 15rem;
+        border-radius: 1.25rem;
+        border: 1px solid var(--line);
+        background:
+          radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 /
+            18px 18px,
+          #0c0b0c;
+        overflow: hidden;
+      }
+
+      .card-visual > * {
+        transition: transform 0.6s var(--ease);
+      }
+
+      .card:hover .card-visual > * {
+        transform: scale(1.04);
+      }
+
+      .card:hover .poster {
+        transform: rotate(0deg) scale(1.04);
+      }
+
+      .arrow {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        flex-shrink: 0;
+        border-radius: 9999px;
+        border: 1px solid var(--line);
+        transition: all 0.4s var(--ease);
+      }
+
+      .arrow svg {
+        transform: rotate(-45deg);
+        transition: transform 0.4s var(--ease);
+      }
+
+      .card:hover .arrow {
+        background: var(--hot);
+        border-color: var(--hot);
+        color: var(--bg);
+      }
+
+      .card:hover .arrow svg {
+        transform: rotate(0deg);
+      }
+
+      .chip {
+        border: 1px solid var(--line);
+        border-radius: 9999px;
+        padding: 0.25rem 0.7rem;
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      /* Stack list */
+      .stack-item {
+        display: grid;
+        grid-template-columns: 2.75rem 1fr;
+        align-items: baseline;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stack-item .idx {
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--muted);
+        transition:
+          color 0.3s,
+          transform 0.3s var(--ease);
+      }
+
+      .stack-item .name {
+        font-weight: 500;
+        font-size: 1.125rem;
+        letter-spacing: -0.01em;
+        transition: color 0.3s;
+      }
+
+      .stack-item:hover .idx {
+        color: var(--hot);
+        transform: translateX(4px);
+      }
+
+      .stack-item:hover .name {
+        color: var(--soft);
+      }
+
+      /* Scroll reveal */
+      .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.9s var(--ease),
+          transform 0.9s var(--ease);
+        transition-delay: var(--d, 0ms);
+      }
+
+      .js [data-reveal].in {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+
+        .js [data-reveal] {
+          opacity: 1;
+          transform: none;
+        }
       }
     </style>
   </head>
 
-  <body>
-    <!-- HERO -->
-    <section class="py-12 md:py-16 lg:py-20 xl:py-24 bg-pink-900 text-white">
-      <div class="px-4 md:px-6">
-        <div class="flex flex-col items-center text-center">
-          <h1
-            class="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl"
-          >
-            Frexity - Micro software studio
-          </h1>
-          <p class="text-white md:text-2xl sm:mt-4 md:mt-6 lg:mt-8">
-            Specializing in Ruby on Rails & React/React Native (TypeScript)
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <!-- TODO: https://primer.tailwindui.com/#table-of-contents -->
-    <section class="py-6 md:py-8 lg:py-10 xl:py-12 bg-[#111] text-white">
-      <h2
-        class="text-2xl text-white font-bold tracking-tighter sm:text-3xl md:text-4xl lg:text-5xl text-center mb-8"
+  <body class="font-sans antialiased">
+    <!-- NAV -->
+    <header class="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+      <nav
+        class="flex items-center gap-1 rounded-full border border-white/10 bg-black/50 p-1.5 pl-3 shadow-2xl shadow-black/40 backdrop-blur-xl"
       >
-        Projects
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-4 md:p-6">
-        <div class="p-8 flex flex-col items-center">
-          <h3 class="font-bold text-2xl text-center">EpisodeCalendar.com</h3>
-          <p class="text-slate-500 text-center mt-2 text-xl">
-            TV show calendar and tracking website.
-          </p>
-          <div
-            class="p-8 h-auto sm:h-64 flex items-center justify-center flex-col"
-          >
-            <img
-              src="https://episodecalendar.com/assets/logos/logo-vertical-5e251d9139cd286407550a93c4239484dd25ef6bdfc2428ece259dddbc5ad826.png"
-              alt="Project 1 screenshot"
+        <a
+          href="#top"
+          class="mr-3 flex items-center gap-2 font-semibold tracking-tight"
+        >
+          <svg viewBox="0 0 64 64" class="h-7 w-7" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#ec4899" />
+            <path
+              d="M22 50V20a6 6 0 0 1 6-6h14v8H31v6h10v8H31v14z"
+              fill="#0a090a"
             />
-          </div>
-          <a
-            class="sm:mt-6 inline-block text-white bg-pink-700 px-6 py-2 rounded-full font-medium"
-            href="https://episodecalendar.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Visit &raquo;</a
-          >
-        </div>
-        <div class="p-8 flex flex-col items-center">
-          <h3 class="font-bold text-2xl text-center">TravClub.com</h3>
-          <p class="text-slate-500 text-center mt-2 text-xl">
-            Community for finding travel partners.
-          </p>
-          <div
-            class="p-8 h-auto sm:h-64 flex items-center justify-center flex-col"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 1136 839"
-              width="82"
-              height="60"
-              class="mb-2"
-            >
-              <style>
-                .a {
-                  fill: #4abfd6;
-                }
-                .b {
-                  fill: #fcfcfc;
-                }
-              </style>
-              <path
-                class="a"
-                d="m578.2 378.3-73-52.9c4.8-26 5.7-52.4 2.5-77.8 9.9 6.7 20.6 14.3 32.4 22.9q17.1 12.5 34.2 24.9c-2.6 27.2-1.3 55.2 3.9 82.9zm462 40.9 81.5 211.5c24.6 63.6 24 104.8-60.5 129.7-77.4 22.7-154.6 45.4-232.6 68.5-46.6 13.7-48.3 13.2-81.8-.7Q593.7 764.6 440.5 701c-46.1-19.2-48.9-18.9-94.9-3.7q-134.8 44.4-269.5 88.8c-78 25.7-88.3 21.1-65.2-60Q60.6 552 110.4 377.9c13 24 30.1 46.2 50.6 65.6L83.9 713.3c102.8-33.8 212.3-69.9 312.3-102.9l389.5 161.7 286.5-84.5-76.5-198.5c18.3-21.4 33.3-45 44.5-69.9z"
-              ></path>
-              <path
-                fill-rule="evenodd"
-                class="a"
-                d="M387.4 124.3c6.8 3.9 13.1 8.1 19 12.7l-43.9 49.6c21.3-14.4 44.5-28.5 67.6-41.9 11-6.3 14.9 3.9 8.1 7.2l-10.2 5c49.8 55 56.7 138.3 25 212l-80.8 187.9-163.9-122.3c-78.9-58.9-114.8-159.3-65.5-244.7C192 104.5 302.1 75 387.4 124.3zM228.3 239.2c-22.1 38.4-9 87.5 29.4 109.7 38.4 22.2 87.5 9 109.7-29.4 22.2-38.4 9-87.5-29.4-109.6-38.4-22.2-87.5-9.1-109.7 29.3z"
-              ></path>
-              <path
-                fill-rule="evenodd"
-                class="b"
-                d="M870.5 121c3.9 19.6 1.7 47.4-5.4 69 18.4-25.5 28.6-49.4 28.6-70.3 0-52.8-65.3-73.3-164.6-61.2-21.7 2.6-23.8-21.9-3.5-25.7 117.6-21.6 198.1-2 198.1 57.7 0 14.1-4.5 29.5-12.9 45.8 35.6 17.9 66.7 45.9 88 82.9 58.1 100.6 15.8 218.9-77.3 288.4L728.3 651.8l-95.2-221.5c-45.9-106.7-23.3-230.3 77.2-288.4h.1c50.2-29 107.8-34.9 160.1-20.9zM768.6 242.8c-45.3 26.1-60.8 84-34.6 129.3 26.1 45.2 84 60.8 129.3 34.6 45.2-26.1 60.7-84 34.6-129.3-26.1-45.2-84-60.8-129.3-34.6z"
-              ></path>
-              <path
-                class="b"
-                d="M433 7.8c2.4-1.6 4.6-3.3 7-4.9 5.8-3.6 7-3.3 16.2 1.6 30.5 16.3 59.8 32.4 90.2 47.2l2.4 1.1c23.7 11.2 3.4 1.9 8 3.7l1.1.7c16.9 7.8 2.2 1 14.1 6.5h-.1l10.4 4.6c17.7-7.1 34.8-17.2 52.6-24.3 23.5-9.5 57.9-11.8 64.4 3.5 4.4 10.5-37.6 28.6-47.3 32.7l-39.4 16.6q2.8 12 5.7 23.2c2.9 10.8 0 0 2.2 8.5 2.7 9.2 0 0 2.6 8.7 4.2 14.3 8.6 27.5 13.3 39.7q-6.5 3.8-13.1 7.6-27.1-34.2-54.1-68.4c-29.5 7.7-56.4 16.3-86.7 19.2 2 5.2 4 10.5 6 15.7 1.5 3.9 1.1 5.5-2.5 7.9-2.8 2-4.3 1.6-8.5-3.6q-7.7-9.4-15.4-18.9c-2.6-3.2-2.1-2.5-4-3.6-1.2-.7-7.2-4.3-5.3-3q-19.4-13.2-38.9-26.5 1.7-.8 3.4-1.7c5-2.5 7.9-3 17.9 2.1q13 6.7 25.9 13.3c-2.4-1.2 4.3 3.2 7.2 1.6 2.1-1.1 2.1-1.1 7.1-3.6 1.4-.7-8.6 4 8-4.3 1.6-.9 3.9-1.9 5.9-3.1 12.9-7.3 25.8-14.4 38.8-21.6C502 65.9 456.2 30.2 430 10.2"
-              ></path>
-            </svg>
-
-            <div
-              style="
-                color: rgb(255, 255, 255);
-                cursor: auto;
-                font-family: Signika;
-                font-size: 32px;
-                font-weight: bold;
-                line-height: 40px;
-              "
-            >
-              TravClub
-            </div>
-          </div>
-          <a
-            class="sm:mt-6 inline-block text-white bg-pink-700 px-6 py-2 rounded-full font-medium"
-            href="https://travclub.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Visit &raquo;</a
-          >
-        </div>
-        <div class="p-8 flex flex-col items-center">
-          <h3 class="font-bold text-2xl text-center">Prickkoll.se</h3>
-          <p class="text-slate-500 text-center mt-2 text-xl">
-            Online assessment for worrisome skin marks and dots.
-          </p>
-          <div
-            class="p-8 h-auto sm:h-64 flex items-center justify-center flex-col"
-          >
-            <div class="flex">
-              <span class="font-bold text-white text-4xl">Prick</span>
-              <span class="font-medium text-teal-700 text-4xl">koll</span>
-            </div>
-          </div>
-          <a
-            class="sm:mt-6 inline-block text-white bg-pink-700 px-6 py-2 rounded-full font-medium"
-            href="https://prickkoll.se"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Visit &raquo;</a
-          >
-        </div>
-      </div>
-    </section>
-
-    <!-- Tech -->
-    <section class="py-6 md:py-8 lg:py-10 xl:py-12 bg-[#222] text-white">
-      <h2
-        class="text-2xl text-white font-bold tracking-tighter sm:text-3xl md:text-4xl lg:text-5xl text-center mb-12"
-      >
-        Backend stack
-      </h2>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+          </svg>
+          frexity
+        </a>
+        <a
+          href="#work"
+          class="hidden rounded-full px-4 py-2 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white sm:block"
+          >Work</a
         >
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              1
-            </div>
-            <div>
-              <p class="font-medium">Rails 7.x</p>
-              <p class="text-sm mt-0.5 text-slate-500">Core framework</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              2
-            </div>
-            <div>
-              <p class="font-medium">PostgreSQL</p>
-              <p class="text-sm mt-0.5 text-slate-500">Preferred database</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              3
-            </div>
-            <div>
-              <p class="font-medium">Propshaft</p>
-              <p class="text-sm mt-0.5 text-slate-500">
-                Static asset management
-              </p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              4
-            </div>
-            <div>
-              <p class="font-medium">Kredis</p>
-              <p class="text-sm mt-0.5 text-slate-500">Redis adapter</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              5
-            </div>
-            <div>
-              <p class="font-medium">Blueprinter (with Oj)</p>
-              <p class="text-sm mt-0.5 text-slate-500">JSON serializer</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              6
-            </div>
-            <div>
-              <p class="font-medium">HTTParty</p>
-              <p class="text-sm mt-0.5 text-slate-500">HTTP client</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              7
-            </div>
-            <div>
-              <p class="font-medium">Solid Cache</p>
-              <p class="text-sm mt-0.5 text-slate-500">
-                Rails caching solution
-              </p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              8
-            </div>
-            <div>
-              <p class="font-medium">ImgProxy (with Blurhash)</p>
-              <p class="text-sm mt-0.5 text-slate-500">
-                On-demand image processing
-              </p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              9
-            </div>
-            <div>
-              <p class="font-medium">ViewComponents</p>
-              <p class="text-sm mt-0.5 text-slate-500">
-                Rails component framework
-              </p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              10
-            </div>
-            <div>
-              <p class="font-medium">Devise</p>
-              <p class="text-sm mt-0.5 text-slate-500">Authentication</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              11
-            </div>
-            <div>
-              <p class="font-medium">Pundit</p>
-              <p class="text-sm mt-0.5 text-slate-500">Authorization</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              12
-            </div>
-            <div>
-              <p class="font-medium">Prawn</p>
-              <p class="text-sm mt-0.5 text-slate-500">PDF generation</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              13
-            </div>
-            <div>
-              <p class="font-medium">GoodJob / Sidekiq</p>
-              <p class="text-sm mt-0.5 text-slate-500">Background processing</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              14
-            </div>
-            <div>
-              <p class="font-medium">S3 / Exoscale</p>
-              <p class="text-sm mt-0.5 text-slate-500">Image storage</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              15
-            </div>
-            <div>
-              <p class="font-medium">Ransack + Pagy</p>
-              <p class="text-sm mt-0.5 text-slate-500">
-                Searching, filtering, and pagination
-              </p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              16
-            </div>
-            <div>
-              <p class="font-medium">Meilisearch / Manticore</p>
-              <p class="text-sm mt-0.5 text-slate-500">
-                Full-text search servers
-              </p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              17
-            </div>
-            <div>
-              <p class="font-medium">WordPress Development</p>
-              <p class="text-sm mt-0.5 text-slate-500">Some description</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              18
-            </div>
-            <div>
-              <p class="font-medium">Stripe / PayPal</p>
-              <p class="text-sm mt-0.5 text-slate-500">Payments</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              19
-            </div>
-            <div>
-              <p class="font-medium">MotorAdmin / ActiveAdmin</p>
-              <p class="text-sm mt-0.5 text-slate-500">Administration system</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              20
-            </div>
-            <div>
-              <p class="font-medium">And more...</p>
-              <p class="text-sm mt-0.5 text-slate-500">So much more :)</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <h2
-        class="mt-16 text-2xl text-white font-bold tracking-tighter sm:text-3xl md:text-4xl lg:text-5xl text-center mb-12"
-      >
-        Frontend stack
-      </h2>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+        <a
+          href="#stack"
+          class="hidden rounded-full px-4 py-2 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white sm:block"
+          >Stack</a
         >
-          <div class="flex space-x-2 items-start">
+        <a
+          href="#contact"
+          class="ml-1 rounded-full bg-pink-500 px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-pink-300"
+          >Let's talk</a
+        >
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section
+        id="top"
+        class="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-10 pt-32"
+      >
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div
+          class="blob -right-40 -top-48 h-[26rem] w-[26rem] bg-pink-700/40 md:h-[44rem] md:w-[44rem] md:bg-pink-700/60"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="blob -bottom-40 -left-40 h-[20rem] w-[20rem] bg-pink-900/60 [animation-delay:-8s] md:h-[30rem] md:w-[30rem] md:bg-pink-900/70"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative mx-auto w-full max-w-[1400px] px-5 md:px-10">
+          <div
+            data-reveal
+            class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/70"
+          >
+            <span class="pulse-dot"></span>
+            Available for freelance &amp; startup work
+          </div>
+
+          <div class="relative mt-8">
+            <h1 data-reveal style="--d: 80ms" class="wordmark -ml-[0.04em]">
+              Frexity<span
+                class="text-pink-500 [-webkit-text-fill-color:#ec4899]"
+                >.</span
+              >
+            </h1>
+
             <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
+              class="pointer-events-none absolute -top-10 right-0 hidden h-36 w-36 lg:block xl:h-44 xl:w-44"
+              aria-hidden="true"
             >
-              1
-            </div>
-            <div>
-              <p class="font-medium">React</p>
-              <p class="text-sm mt-0.5 text-slate-500">Core framework</p>
+              <svg viewBox="0 0 200 200" class="spin h-full w-full">
+                <defs>
+                  <path
+                    id="ring"
+                    d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"
+                  />
+                </defs>
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="99"
+                  fill="#0a090a"
+                  stroke="rgba(255,255,255,.14)"
+                />
+                <text
+                  font-family="Geist Mono, monospace"
+                  font-size="14"
+                  fill="#f6eef2"
+                >
+                  <textPath
+                    href="#ring"
+                    textLength="500"
+                    lengthAdjust="spacing"
+                  >
+                    MICRO SOFTWARE STUDIO ✦ HONG KONG ✦
+                  </textPath>
+                </text>
+              </svg>
+              <div
+                class="absolute inset-[28%] grid place-items-center rounded-full bg-pink-500 text-ink"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-7 w-7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7l10 10M17 7v10H7" />
+                </svg>
+              </div>
             </div>
           </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
+
+          <div class="mt-10 grid items-end gap-8 md:mt-14 md:grid-cols-12">
+            <p
+              data-reveal
+              style="--d: 160ms"
+              class="text-2xl leading-[1.15] tracking-tight text-white/90 md:col-span-8 md:text-4xl lg:col-span-7"
             >
-              2
-            </div>
-            <div>
-              <p class="font-medium">React Native</p>
-              <p class="text-sm mt-0.5 text-slate-500">Mobile apps</p>
+              A micro software studio building
+              <em class="font-serif text-[1.15em] text-pink-300"
+                >sharp, fast</em
+              >
+              products with Ruby on Rails &amp; React / React Native
+              <span class="text-muted">(TypeScript)</span>.
+            </p>
+            <div
+              data-reveal
+              style="--d: 240ms"
+              class="flex flex-wrap gap-3 md:col-span-4 md:justify-end lg:col-span-5"
+            >
+              <a
+                href="#work"
+                class="group inline-flex items-center gap-2 rounded-full bg-pink-500 px-6 py-3.5 font-medium text-ink transition-colors hover:bg-pink-300"
+              >
+                See the work
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 5v14M5 12l7 7 7-7" />
+                </svg>
+              </a>
+              <a
+                href="#contact"
+                class="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 font-medium transition-colors hover:border-white/40 hover:bg-white/5"
+              >
+                Get in touch
+              </a>
             </div>
           </div>
-          <div class="flex space-x-2 items-start">
+
+          <dl
+            data-reveal
+            style="--d: 320ms"
+            class="mt-14 grid grid-cols-2 border-t border-white/10 md:grid-cols-4"
+          >
+            <div class="border-white/10 py-5 pr-4 md:border-r">
+              <dt
+                class="font-mono text-xs uppercase tracking-widest text-muted"
+              >
+                Live products
+              </dt>
+              <dd class="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
+                05
+              </dd>
+            </div>
+            <div class="border-white/10 py-5 pl-4 md:border-r md:px-6">
+              <dt
+                class="font-mono text-xs uppercase tracking-widest text-muted"
+              >
+                Backend
+              </dt>
+              <dd class="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
+                Rails + Postgres
+              </dd>
+            </div>
             <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
+              class="border-t border-white/10 py-5 pr-4 md:border-r md:border-t-0 md:px-6"
             >
-              3
+              <dt
+                class="font-mono text-xs uppercase tracking-widest text-muted"
+              >
+                Frontend
+              </dt>
+              <dd class="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
+                React + RN
+              </dd>
             </div>
-            <div>
-              <p class="font-medium">Tailwind</p>
-              <p class="text-sm mt-0.5 text-slate-500">Preferred styling</p>
+            <div
+              class="border-t border-white/10 py-5 pl-4 md:border-t-0 md:pl-6"
+            >
+              <dt
+                class="font-mono text-xs uppercase tracking-widest text-muted"
+              >
+                Based in
+              </dt>
+              <dd class="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
+                Hong Kong
+              </dd>
             </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- TAPES -->
+      <div class="relative h-44 overflow-hidden md:h-56" aria-hidden="true">
+        <div
+          class="tape tape-reverse rotate-[3deg] border-y border-pink-500/30 bg-pink-950 py-4 text-pink-300"
+        >
+          <div
+            class="tape-track gap-8 font-mono text-lg uppercase tracking-widest"
+          >
+            <span>Rails</span><span>✦</span><span>PostgreSQL</span><span>✦</span
+            ><span>Hotwire</span><span>✦</span><span>Sidekiq</span><span>✦</span
+            ><span>Meilisearch</span><span>✦</span><span>Stripe</span
+            ><span>✦</span><span>ImgProxy</span><span>✦</span
+            ><span>Solid Cache</span><span>✦</span><span>Rails</span
+            ><span>✦</span><span>PostgreSQL</span><span>✦</span
+            ><span>Hotwire</span><span>✦</span><span>Sidekiq</span><span>✦</span
+            ><span>Meilisearch</span><span>✦</span><span>Stripe</span
+            ><span>✦</span><span>ImgProxy</span><span>✦</span
+            ><span>Solid Cache</span><span>✦</span>
           </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              4
-            </div>
-            <div>
-              <p class="font-medium">Stimulus / Hotwire</p>
-              <p class="text-sm mt-0.5 text-slate-500">Non-react frameworks</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              5
-            </div>
-            <div>
-              <p class="font-medium">TypeScript</p>
-              <p class="text-sm mt-0.5 text-slate-500">Preferred JS flavor</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              6
-            </div>
-            <div>
-              <p class="font-medium">NextJS</p>
-              <p class="text-sm mt-0.5 text-slate-500">React framework</p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              7
-            </div>
-            <div>
-              <p class="font-medium">Prettier / ESLint</p>
-              <p class="text-sm mt-0.5 text-slate-500">
-                Formatting and linting
-              </p>
-            </div>
-          </div>
-          <div class="flex space-x-2 items-start">
-            <div
-              class="inline-flex rounded-full px-2.5 py-0.5 font-semibold bg-black w-10 justify-center"
-            >
-              8
-            </div>
-            <div>
-              <p class="font-medium">And more...</p>
-              <p class="text-sm mt-0.5 text-slate-500">So much more :)</p>
-            </div>
+        </div>
+        <div class="tape -rotate-[2deg] bg-pink-500 py-4 text-ink shadow-2xl">
+          <div
+            class="tape-track gap-8 text-2xl font-bold uppercase tracking-tight"
+          >
+            <span>React</span><span>✦</span><span>React Native</span
+            ><span>✦</span><span>TypeScript</span><span>✦</span
+            ><span>Next.js</span><span>✦</span><span>Tailwind</span
+            ><span>✦</span><span>Ruby on Rails</span><span>✦</span
+            ><span>Shipped from Hong Kong</span><span>✦</span><span>React</span
+            ><span>✦</span><span>React Native</span><span>✦</span
+            ><span>TypeScript</span><span>✦</span><span>Next.js</span
+            ><span>✦</span><span>Tailwind</span><span>✦</span
+            ><span>Ruby on Rails</span><span>✦</span
+            ><span>Shipped from Hong Kong</span><span>✦</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Contact -->
-    <section class="py-12 md:py-24 bg-gray-100 dark:bg-gray-800">
-      <div
-        class="grid items-center justify-center gap-4 px-4 text-center md:px-6 lg:gap-10"
-      >
-        <div class="space-y-3">
-          <h2
-            class="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
+      <!-- WORK -->
+      <section id="work" class="py-20 md:py-28">
+        <div class="mx-auto max-w-[1400px] px-5 md:px-10">
+          <div
+            data-reveal
+            class="flex items-end justify-between gap-6 border-b border-white/10 pb-8"
           >
-            Connect with me
-          </h2>
+            <div>
+              <p
+                class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted"
+              >
+                [ 01 — Projects ]
+              </p>
+              <h2
+                class="text-5xl font-bold leading-[0.9] tracking-[-0.05em] md:text-7xl lg:text-8xl"
+              >
+                Selected
+                <span class="font-serif font-normal italic text-pink-400"
+                  >work</span
+                >
+              </h2>
+            </div>
+            <span class="font-mono text-sm text-muted">(05)</span>
+          </div>
+
+          <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+            <!-- EpisodeCalendar -->
+            <div data-reveal class="lg:col-span-3">
+              <a
+                class="card group"
+                href="https://episodecalendar.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs text-muted">01</span>
+                    <span class="chip">Entertainment</span>
+                    <span class="chip">Tracking</span>
+                  </div>
+                  <span class="arrow">
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="card-visual min-h-[18rem]">
+                  <img
+                    class="max-h-44 w-auto px-8"
+                    src="https://episodecalendar.com/assets/logos/logo-vertical-5e251d9139cd286407550a93c4239484dd25ef6bdfc2428ece259dddbc5ad826.png"
+                    alt="EpisodeCalendar logo"
+                    loading="lazy"
+                  />
+                </div>
+                <div>
+                  <h3 class="text-3xl font-semibold tracking-[-0.03em]">
+                    EpisodeCalendar<span class="text-muted">.com</span>
+                  </h3>
+                  <p class="mt-2 text-lg text-muted">
+                    TV show calendar and tracking website.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- CityArt -->
+            <div data-reveal style="--d: 80ms" class="lg:col-span-3">
+              <a
+                class="card group"
+                href="https://cityartco.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs text-muted">02</span>
+                    <span class="chip">E-commerce</span>
+                    <span class="chip">Maps</span>
+                    <span class="chip !border-pink-500/40 !text-pink-300"
+                      >New</span
+                    >
+                  </div>
+                  <span class="arrow">
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="card-visual min-h-[18rem] py-8">
+                  <svg
+                    viewBox="0 0 200 260"
+                    class="poster h-60 w-auto -rotate-[5deg] rounded-sm shadow-2xl shadow-pink-950/60"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <clipPath id="map-clip">
+                        <rect x="14" y="14" width="172" height="182" />
+                      </clipPath>
+                    </defs>
+                    <rect width="200" height="260" fill="#fbeef3" />
+                    <g clip-path="url(#map-clip)">
+                      <rect
+                        x="14"
+                        y="14"
+                        width="172"
+                        height="182"
+                        fill="#f7dde8"
+                      />
+                      <path
+                        d="M0 150 C40 132 80 168 120 150 S180 132 200 142 V200 H0Z"
+                        fill="#f9a8d4"
+                      />
+                      <g
+                        fill="none"
+                        stroke="#831843"
+                        stroke-linecap="round"
+                        opacity=".85"
+                      >
+                        <path d="M0 58 L200 38" stroke-width="3" />
+                        <path d="M0 104 L200 88" stroke-width="1.6" />
+                        <path d="M52 0 L78 150" stroke-width="2.6" />
+                        <path d="M128 0 L140 146" stroke-width="1.4" />
+                        <path d="M0 20 L200 170" stroke-width="1" />
+                        <path d="M170 0 L100 150" stroke-width="1.8" />
+                        <path
+                          d="M0 80 C60 70 110 120 200 110"
+                          stroke-width="1"
+                        />
+                      </g>
+                      <g
+                        fill="none"
+                        stroke="#be185d"
+                        stroke-linecap="round"
+                        stroke-width=".6"
+                        opacity=".55"
+                      >
+                        <path d="M0 30 L200 16" />
+                        <path d="M0 44 L200 28" />
+                        <path d="M0 72 L200 54" />
+                        <path d="M0 90 L200 72" />
+                        <path d="M0 120 L200 102" />
+                        <path d="M0 134 L200 118" />
+                        <path d="M30 0 L50 150" />
+                        <path d="M40 0 L64 150" />
+                        <path d="M68 0 L92 150" />
+                        <path d="M90 0 L106 150" />
+                        <path d="M106 0 L118 150" />
+                        <path d="M150 0 L160 146" />
+                        <path d="M164 0 L176 146" />
+                        <path d="M20 0 L36 150" />
+                      </g>
+                      <circle cx="96" cy="84" r="5" fill="#ec4899" />
+                      <circle
+                        cx="96"
+                        cy="84"
+                        r="11"
+                        fill="none"
+                        stroke="#ec4899"
+                        stroke-width="1.2"
+                      />
+                    </g>
+                    <text
+                      x="100"
+                      y="224"
+                      text-anchor="middle"
+                      font-family="Geist, sans-serif"
+                      font-weight="700"
+                      font-size="17"
+                      letter-spacing="6"
+                      fill="#831843"
+                    >
+                      HONG KONG
+                    </text>
+                    <text
+                      x="100"
+                      y="242"
+                      text-anchor="middle"
+                      font-family="Geist Mono, monospace"
+                      font-size="7"
+                      letter-spacing="1.5"
+                      fill="#be185d"
+                    >
+                      22.3193° N / 114.1694° E
+                    </text>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-3xl font-semibold tracking-[-0.03em]">
+                    CityArt<span class="text-muted">co.com</span>
+                  </h3>
+                  <p class="mt-2 text-lg text-muted">
+                    Custom city map posters &amp; art prints, designed in a
+                    browser studio.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- TravelPetSit -->
+            <div data-reveal class="lg:col-span-2">
+              <a
+                class="card group"
+                href="https://travelpetsit.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs text-muted">03</span>
+                    <span class="chip">Pets</span>
+                    <span class="chip !border-pink-500/40 !text-pink-300"
+                      >New</span
+                    >
+                  </div>
+                  <span class="arrow">
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="card-visual">
+                  <div class="flex flex-col items-center">
+                    <div class="relative">
+                      <svg
+                        viewBox="0 0 220 90"
+                        class="absolute -top-10 left-1/2 w-56 -translate-x-1/2"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M10 80 C60 0 160 0 210 80"
+                          stroke="#f9a8d4"
+                          stroke-width="1.5"
+                          stroke-dasharray="4 6"
+                          opacity=".6"
+                        />
+                        <circle cx="10" cy="80" r="3.5" fill="#f9a8d4" />
+                        <circle cx="210" cy="80" r="3.5" fill="#f9a8d4" />
+                      </svg>
+                      <div
+                        class="grid h-20 w-20 place-items-center rounded-full bg-pink-500"
+                      >
+                        <svg
+                          viewBox="0 0 64 64"
+                          class="h-10 w-10"
+                          fill="#0a090a"
+                          aria-hidden="true"
+                        >
+                          <ellipse cx="32" cy="42" rx="13" ry="11" />
+                          <ellipse
+                            cx="15"
+                            cy="27"
+                            rx="5.5"
+                            ry="7"
+                            transform="rotate(-20 15 27)"
+                          />
+                          <ellipse cx="25" cy="15" rx="5.5" ry="7.5" />
+                          <ellipse cx="39" cy="15" rx="5.5" ry="7.5" />
+                          <ellipse
+                            cx="49"
+                            cy="27"
+                            rx="5.5"
+                            ry="7"
+                            transform="rotate(20 49 27)"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="mt-5 text-3xl font-bold tracking-[-0.04em]">
+                      Travel<span class="text-pink-400">PetSit</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-semibold tracking-[-0.03em]">
+                    TravelPetSit<span class="text-muted">.com</span>
+                  </h3>
+                  <p class="mt-2 text-muted">
+                    Pet sitting for travellers: trusted care for your pets while
+                    you're away.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- TravClub -->
+            <div data-reveal style="--d: 80ms" class="lg:col-span-2">
+              <a
+                class="card group"
+                href="https://travclub.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs text-muted">04</span>
+                    <span class="chip">Community</span>
+                    <span class="chip">Travel</span>
+                  </div>
+                  <span class="arrow">
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="card-visual">
+                  <div class="flex flex-col items-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 1136 839"
+                      width="98"
+                      height="72"
+                      class="mb-3"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill="#4abfd6"
+                        d="m578.2 378.3-73-52.9c4.8-26 5.7-52.4 2.5-77.8 9.9 6.7 20.6 14.3 32.4 22.9q17.1 12.5 34.2 24.9c-2.6 27.2-1.3 55.2 3.9 82.9zm462 40.9 81.5 211.5c24.6 63.6 24 104.8-60.5 129.7-77.4 22.7-154.6 45.4-232.6 68.5-46.6 13.7-48.3 13.2-81.8-.7Q593.7 764.6 440.5 701c-46.1-19.2-48.9-18.9-94.9-3.7q-134.8 44.4-269.5 88.8c-78 25.7-88.3 21.1-65.2-60Q60.6 552 110.4 377.9c13 24 30.1 46.2 50.6 65.6L83.9 713.3c102.8-33.8 212.3-69.9 312.3-102.9l389.5 161.7 286.5-84.5-76.5-198.5c18.3-21.4 33.3-45 44.5-69.9z"
+                      ></path>
+                      <path
+                        fill-rule="evenodd"
+                        fill="#4abfd6"
+                        d="M387.4 124.3c6.8 3.9 13.1 8.1 19 12.7l-43.9 49.6c21.3-14.4 44.5-28.5 67.6-41.9 11-6.3 14.9 3.9 8.1 7.2l-10.2 5c49.8 55 56.7 138.3 25 212l-80.8 187.9-163.9-122.3c-78.9-58.9-114.8-159.3-65.5-244.7C192 104.5 302.1 75 387.4 124.3zM228.3 239.2c-22.1 38.4-9 87.5 29.4 109.7 38.4 22.2 87.5 9 109.7-29.4 22.2-38.4 9-87.5-29.4-109.6-38.4-22.2-87.5-9.1-109.7 29.3z"
+                      ></path>
+                      <path
+                        fill-rule="evenodd"
+                        fill="#fcfcfc"
+                        d="M870.5 121c3.9 19.6 1.7 47.4-5.4 69 18.4-25.5 28.6-49.4 28.6-70.3 0-52.8-65.3-73.3-164.6-61.2-21.7 2.6-23.8-21.9-3.5-25.7 117.6-21.6 198.1-2 198.1 57.7 0 14.1-4.5 29.5-12.9 45.8 35.6 17.9 66.7 45.9 88 82.9 58.1 100.6 15.8 218.9-77.3 288.4L728.3 651.8l-95.2-221.5c-45.9-106.7-23.3-230.3 77.2-288.4h.1c50.2-29 107.8-34.9 160.1-20.9zM768.6 242.8c-45.3 26.1-60.8 84-34.6 129.3 26.1 45.2 84 60.8 129.3 34.6 45.2-26.1 60.7-84 34.6-129.3-26.1-45.2-84-60.8-129.3-34.6z"
+                      ></path>
+                      <path
+                        fill="#fcfcfc"
+                        d="M433 7.8c2.4-1.6 4.6-3.3 7-4.9 5.8-3.6 7-3.3 16.2 1.6 30.5 16.3 59.8 32.4 90.2 47.2l2.4 1.1c23.7 11.2 3.4 1.9 8 3.7l1.1.7c16.9 7.8 2.2 1 14.1 6.5h-.1l10.4 4.6c17.7-7.1 34.8-17.2 52.6-24.3 23.5-9.5 57.9-11.8 64.4 3.5 4.4 10.5-37.6 28.6-47.3 32.7l-39.4 16.6q2.8 12 5.7 23.2c2.9 10.8 0 0 2.2 8.5 2.7 9.2 0 0 2.6 8.7 4.2 14.3 8.6 27.5 13.3 39.7q-6.5 3.8-13.1 7.6-27.1-34.2-54.1-68.4c-29.5 7.7-56.4 16.3-86.7 19.2 2 5.2 4 10.5 6 15.7 1.5 3.9 1.1 5.5-2.5 7.9-2.8 2-4.3 1.6-8.5-3.6q-7.7-9.4-15.4-18.9c-2.6-3.2-2.1-2.5-4-3.6-1.2-.7-7.2-4.3-5.3-3q-19.4-13.2-38.9-26.5 1.7-.8 3.4-1.7c5-2.5 7.9-3 17.9 2.1q13 6.7 25.9 13.3c-2.4-1.2 4.3 3.2 7.2 1.6 2.1-1.1 2.1-1.1 7.1-3.6 1.4-.7-8.6 4 8-4.3 1.6-.9 3.9-1.9 5.9-3.1 12.9-7.3 25.8-14.4 38.8-21.6C502 65.9 456.2 30.2 430 10.2"
+                      ></path>
+                    </svg>
+                    <div
+                      class="text-[34px] font-semibold leading-10 text-white"
+                      style="font-family: Signika, sans-serif"
+                    >
+                      TravClub
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-semibold tracking-[-0.03em]">
+                    TravClub<span class="text-muted">.com</span>
+                  </h3>
+                  <p class="mt-2 text-muted">
+                    Community for finding travel partners.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Prickkoll -->
+            <div
+              data-reveal
+              style="--d: 160ms"
+              class="md:col-span-2 lg:col-span-2"
+            >
+              <a
+                class="card group"
+                href="https://prickkoll.se"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs text-muted">05</span>
+                    <span class="chip">Health</span>
+                    <span class="chip">Sweden</span>
+                  </div>
+                  <span class="arrow">
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="card-visual">
+                  <div class="relative grid place-items-center">
+                    <div
+                      class="absolute h-40 w-40 rounded-full border border-teal-500/20"
+                    ></div>
+                    <div
+                      class="absolute h-56 w-56 rounded-full border border-teal-500/10"
+                    ></div>
+                    <div
+                      class="absolute h-24 w-24 rounded-full border border-dashed border-teal-500/30"
+                    ></div>
+                    <div class="relative flex text-4xl">
+                      <span class="font-bold text-white">Prick</span>
+                      <span class="font-medium text-teal-600">koll</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h3 class="text-2xl font-semibold tracking-[-0.03em]">
+                    Prickkoll<span class="text-muted">.se</span>
+                  </h3>
+                  <p class="mt-2 text-muted">
+                    Online assessment for worrisome skin marks and dots.
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STACK -->
+      <section id="stack" class="border-t border-white/10 py-20 md:py-28">
+        <div class="mx-auto max-w-[1400px] px-5 md:px-10">
+          <div data-reveal class="border-b border-white/10 pb-8">
+            <p
+              class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted"
+            >
+              [ 02 — Stack ]
+            </p>
+            <h2
+              class="text-5xl font-bold leading-[0.9] tracking-[-0.05em] md:text-7xl lg:text-8xl"
+            >
+              Tools we
+              <span class="font-serif font-normal italic text-pink-400"
+                >trust</span
+              >
+            </h2>
+          </div>
+
+          <div class="mt-12 grid gap-10 lg:grid-cols-12">
+            <div data-reveal class="lg:col-span-4">
+              <div class="lg:sticky lg:top-28">
+                <h3 class="text-3xl font-semibold tracking-tight">Backend</h3>
+                <p class="mt-2 max-w-xs text-muted">
+                  Boring, battle-tested Rails. Fast to ship, easy to maintain.
+                </p>
+                <p
+                  class="mt-6 font-mono text-7xl font-medium tracking-tighter text-pink-500/90"
+                >
+                  20
+                </p>
+              </div>
+            </div>
+            <ol
+              data-reveal
+              style="--d: 80ms"
+              class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8"
+            >
+              <li class="stack-item">
+                <span class="idx">01</span>
+                <div>
+                  <p class="name">Rails 7.x</p>
+                  <p class="text-sm text-muted">Core framework</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">02</span>
+                <div>
+                  <p class="name">PostgreSQL</p>
+                  <p class="text-sm text-muted">Preferred database</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">03</span>
+                <div>
+                  <p class="name">Propshaft</p>
+                  <p class="text-sm text-muted">Static asset management</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">04</span>
+                <div>
+                  <p class="name">Kredis</p>
+                  <p class="text-sm text-muted">Redis adapter</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">05</span>
+                <div>
+                  <p class="name">Blueprinter (with Oj)</p>
+                  <p class="text-sm text-muted">JSON serializer</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">06</span>
+                <div>
+                  <p class="name">HTTParty</p>
+                  <p class="text-sm text-muted">HTTP client</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">07</span>
+                <div>
+                  <p class="name">Solid Cache</p>
+                  <p class="text-sm text-muted">Rails caching solution</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">08</span>
+                <div>
+                  <p class="name">ImgProxy (with Blurhash)</p>
+                  <p class="text-sm text-muted">On-demand image processing</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">09</span>
+                <div>
+                  <p class="name">ViewComponents</p>
+                  <p class="text-sm text-muted">Rails component framework</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">10</span>
+                <div>
+                  <p class="name">Devise</p>
+                  <p class="text-sm text-muted">Authentication</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">11</span>
+                <div>
+                  <p class="name">Pundit</p>
+                  <p class="text-sm text-muted">Authorization</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">12</span>
+                <div>
+                  <p class="name">Prawn</p>
+                  <p class="text-sm text-muted">PDF generation</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">13</span>
+                <div>
+                  <p class="name">GoodJob / Sidekiq</p>
+                  <p class="text-sm text-muted">Background processing</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">14</span>
+                <div>
+                  <p class="name">S3 / Exoscale</p>
+                  <p class="text-sm text-muted">Image storage</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">15</span>
+                <div>
+                  <p class="name">Ransack + Pagy</p>
+                  <p class="text-sm text-muted">
+                    Searching, filtering, and pagination
+                  </p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">16</span>
+                <div>
+                  <p class="name">Meilisearch / Manticore</p>
+                  <p class="text-sm text-muted">Full-text search servers</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">17</span>
+                <div>
+                  <p class="name">WordPress Development</p>
+                  <p class="text-sm text-muted">Sites, themes &amp; plugins</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">18</span>
+                <div>
+                  <p class="name">Stripe / PayPal</p>
+                  <p class="text-sm text-muted">Payments</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">19</span>
+                <div>
+                  <p class="name">MotorAdmin / ActiveAdmin</p>
+                  <p class="text-sm text-muted">Administration system</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">20</span>
+                <div>
+                  <p class="name">And more…</p>
+                  <p class="text-sm text-muted">So much more :)</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="mt-20 grid gap-10 lg:grid-cols-12">
+            <div data-reveal class="lg:col-span-4">
+              <div class="lg:sticky lg:top-28">
+                <h3 class="text-3xl font-semibold tracking-tight">Frontend</h3>
+                <p class="mt-2 max-w-xs text-muted">
+                  Typed React on web and mobile, styled with Tailwind.
+                </p>
+                <p
+                  class="mt-6 font-mono text-7xl font-medium tracking-tighter text-pink-500/90"
+                >
+                  08
+                </p>
+              </div>
+            </div>
+            <ol
+              data-reveal
+              style="--d: 80ms"
+              class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8"
+            >
+              <li class="stack-item">
+                <span class="idx">01</span>
+                <div>
+                  <p class="name">React</p>
+                  <p class="text-sm text-muted">Core framework</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">02</span>
+                <div>
+                  <p class="name">React Native</p>
+                  <p class="text-sm text-muted">Mobile apps</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">03</span>
+                <div>
+                  <p class="name">Tailwind</p>
+                  <p class="text-sm text-muted">Preferred styling</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">04</span>
+                <div>
+                  <p class="name">Stimulus / Hotwire</p>
+                  <p class="text-sm text-muted">Non-react frameworks</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">05</span>
+                <div>
+                  <p class="name">TypeScript</p>
+                  <p class="text-sm text-muted">Preferred JS flavor</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">06</span>
+                <div>
+                  <p class="name">NextJS</p>
+                  <p class="text-sm text-muted">React framework</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">07</span>
+                <div>
+                  <p class="name">Prettier / ESLint</p>
+                  <p class="text-sm text-muted">Formatting and linting</p>
+                </div>
+              </li>
+              <li class="stack-item">
+                <span class="idx">08</span>
+                <div>
+                  <p class="name">And more…</p>
+                  <p class="text-sm text-muted">So much more :)</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section
+        id="contact"
+        class="relative overflow-hidden bg-[radial-gradient(120%_120%_at_100%_0%,#ec4899_0%,#be185d_40%,#831843_100%)]"
+      >
+        <div
+          class="pointer-events-none absolute -bottom-64 -right-40 h-[36rem] w-[36rem] rounded-full border border-white/15"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="pointer-events-none absolute -bottom-40 -right-16 h-[24rem] w-[24rem] rounded-full border border-white/15"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36"
+        >
           <p
-            class="mx-auto max-w-[700px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400"
+            data-reveal
+            class="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-white/70"
           >
-            Open for freelancing, and startup work.
+            [ 03 — Contact ]
           </p>
-        </div>
-        <div class="flex items-center justify-center gap-8">
-          <a
-            class="inline-flex h-10 items-center justify-center rounded-md bg-blue-500 px-8 text-sm font-medium text-white shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-600"
-            href="https://www.linkedin.com/in/kristian-gerardsson/"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="w-4 h-4 mr-2"
+          <h2
+            data-reveal
+            style="--d: 80ms"
+            class="text-[clamp(3.25rem,11vw,11rem)] font-extrabold leading-[0.85] tracking-[-0.06em] text-white"
+          >
+            Let's build<br />
+            <span class="font-serif font-normal italic tracking-[-0.03em]"
+              >something</span
             >
-              <path
-                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-              ></path>
-              <rect width="4" height="12" x="2" y="9"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-            Connect on LinkedIn
-          </a>
+            <span class="text-ink">good.</span>
+          </h2>
+
+          <div
+            data-reveal
+            style="--d: 160ms"
+            class="mt-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+          >
+            <p class="max-w-md text-xl leading-snug text-white/85">
+              Open for freelancing and startup work, from first commit to
+              production.
+            </p>
+            <a
+              class="group inline-flex items-center gap-3 self-start rounded-full bg-ink py-3 pl-3 pr-7 text-lg font-medium text-white transition-transform duration-300 hover:-translate-y-0.5 md:self-auto"
+              href="https://www.linkedin.com/in/kristian-gerardsson/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span
+                class="grid h-11 w-11 place-items-center rounded-full bg-white text-ink transition-colors group-hover:bg-pink-300"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                  ></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </span>
+              Connect on LinkedIn
+            </a>
+          </div>
         </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10">
+      <div
+        class="mx-auto flex max-w-[1400px] flex-col gap-4 px-5 py-8 font-mono text-xs uppercase tracking-widest text-muted md:flex-row md:items-center md:justify-between md:px-10"
+      >
+        <p>&copy; <span id="year">2026</span> Frexity. Made in Hong Kong</p>
+        <p class="flex items-center gap-2">
+          <span class="h-1.5 w-1.5 rounded-full bg-pink-500"></span>
+          HK <span id="hk-time" class="text-paper">--:--</span>
+        </p>
+        <a href="#top" class="transition-colors hover:text-pink-300"
+          >Back to top ↑</a
+        >
       </div>
-      <p class="text-gray-400 text-center mt-12">
-        &copy; Frexity. Made in Hong Kong
-      </p>
-    </section>
+    </footer>
+
+    <script>
+      const reveal = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+            entry.target.classList.add('in')
+            reveal.unobserve(entry.target)
+          }),
+        { threshold: 0.12 }
+      )
+      document
+        .querySelectorAll('[data-reveal]')
+        .forEach((el) => reveal.observe(el))
+
+      document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect()
+          card.style.setProperty('--x', `${e.clientX - rect.left}px`)
+          card.style.setProperty('--y', `${e.clientY - rect.top}px`)
+        })
+      })
+
+      const hkTime = document.getElementById('hk-time')
+      const hkFormat = new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Asia/Hong_Kong',
+      })
+      const tick = () => (hkTime.textContent = hkFormat.format(new Date()))
+      tick()
+      setInterval(tick, 30000)
+
+      document.getElementById('year').textContent = new Date().getFullYear()
+    </script>
   </body>
 </html>
