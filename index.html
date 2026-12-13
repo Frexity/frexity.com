@@ -3,21 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Frexity — Micro software studio</title>
+    <title>Frexity — Web apps, mobile apps & AI agents · Hong Kong</title>
     <meta
       name="description"
-      content="Frexity is a micro software studio in Hong Kong specializing in Ruby on Rails and React / React Native (TypeScript)."
+      content="Frexity is a micro software studio in Hong Kong. We design, build and run web apps, iOS & Android apps and AI agents, on Ruby on Rails, React and React Native."
     />
-    <meta name="theme-color" content="#0a090a" />
-    <meta property="og:title" content="Frexity — Micro software studio" />
+    <meta name="theme-color" content="#0b0a0b" />
+    <meta
+      property="og:title"
+      content="Frexity — Web apps, mobile apps & AI agents"
+    />
     <meta
       property="og:description"
-      content="Ruby on Rails & React / React Native (TypeScript). Built in Hong Kong."
+      content="A micro software studio in Hong Kong. Rails, React, React Native and AI agents, shipped to production."
     />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ec4899'/%3E%3Cpath d='M22 50V20a6 6 0 0 1 6-6h14v8H31v6h10v8H31v14z' fill='%230a090a'/%3E%3C/svg%3E"
+    <meta
+      property="og:image"
+      content="https://frexity.com/work/travelpetsit-hero.webp"
     />
+    <link rel="icon" type="image/png" href="public/logo.png" />
+    <link rel="apple-touch-icon" href="public/logo.png" />
 
     <script>
       document.documentElement.classList.add('js')
@@ -26,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Signika:wght@600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
 
@@ -41,9 +46,15 @@
               serif: ['"Instrument Serif"', 'ui-serif', 'serif'],
             },
             colors: {
-              ink: '#0a090a',
-              paper: '#f6eef2',
-              muted: '#8c8189',
+              ink: '#0b0a0b',
+              paper: '#f7eef2',
+              muted: '#8f838b',
+              brand: {
+                DEFAULT: '#d20257',
+                light: '#ff4f93',
+                soft: '#f8cbdf',
+                deep: '#7a0634',
+              },
             },
           },
         },
@@ -52,14 +63,14 @@
 
     <style>
       :root {
-        --bg: #0a090a;
-        --fg: #f6eef2;
-        --muted: #8c8189;
+        --bg: #0b0a0b;
+        --fg: #f7eef2;
+        --muted: #8f838b;
         --line: rgba(255, 255, 255, 0.08);
-        --hot: #ec4899;
-        --brand: #be185d;
-        --deep: #831843;
-        --soft: #f9a8d4;
+        --brand: #d20257;
+        --brand-light: #ff4f93;
+        --soft: #f8cbdf;
+        --panel: #131113;
         --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
       }
 
@@ -71,128 +82,335 @@
       }
 
       ::selection {
-        background: var(--hot);
-        color: var(--bg);
+        background: var(--brand);
+        color: #fff;
       }
 
-      body::after {
-        content: '';
-        position: fixed;
-        inset: 0;
-        z-index: 60;
-        pointer-events: none;
-        opacity: 0.06;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      :focus-visible {
+        outline: 2px solid var(--soft);
+        outline-offset: 3px;
       }
 
       section[id] {
-        scroll-margin-top: 5rem;
+        scroll-margin-top: 6rem;
       }
 
-      /* Hero */
+      /* ---------- Hero ground ---------- */
       .hero-grid {
         position: absolute;
         inset: 0;
-        background-image:
-          linear-gradient(var(--line) 1px, transparent 1px),
+        background-image: linear-gradient(var(--line) 1px, transparent 1px),
           linear-gradient(90deg, var(--line) 1px, transparent 1px);
         background-size: 72px 72px;
         mask-image: radial-gradient(
-          ellipse 80% 70% at 70% 30%,
-          #000 20%,
-          transparent 75%
+          ellipse 70% 70% at 75% 40%,
+          #000 15%,
+          transparent 72%
         );
       }
 
-      .blob {
+      .glow {
         position: absolute;
         border-radius: 9999px;
-        filter: blur(90px);
-        will-change: transform;
-        animation: drift 20s ease-in-out infinite alternate;
+        filter: blur(110px);
+        pointer-events: none;
       }
 
-      @keyframes drift {
-        to {
-          transform: translate3d(-5rem, 4rem, 0) scale(1.12);
+      /* ---------- Entrance: hero only, once ---------- */
+      .js [data-enter] {
+        animation: enter 1s var(--ease) both;
+        animation-delay: var(--d, 0ms);
+      }
+
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
         }
       }
 
-      .wordmark {
-        font-weight: 800;
-        font-size: clamp(4.5rem, 22vw, 22rem);
-        line-height: 0.8;
-        letter-spacing: -0.055em;
-        background: linear-gradient(
-          180deg,
-          #fff 5%,
-          var(--soft) 50%,
-          var(--hot) 100%
-        );
-        -webkit-background-clip: text;
-        background-clip: text;
+      /* ---------- Device shells ---------- */
+      .browser {
+        overflow: hidden;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: #181518;
+        box-shadow:
+          0 40px 80px -30px rgba(0, 0, 0, 0.8),
+          0 0 0 1px rgba(0, 0, 0, 0.4);
+      }
+
+      .browser-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        height: 2.25rem;
+        padding: 0 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .browser-dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .browser-dots i {
+        width: 10px;
+        height: 10px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .browser-url {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        flex: 1;
+        max-width: 22rem;
+        height: 1.45rem;
+        margin: 0 auto;
+        padding: 0 0.75rem;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.06);
+        font-family: 'Geist Mono', monospace;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.55);
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      .screen {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+        background: #fff;
+      }
+
+      .screen img {
+        position: absolute;
+        inset: 0 0 auto 0;
+        width: 100%;
+        height: auto;
+        transition: transform 0.6s var(--ease);
+      }
+
+      .work:hover .screen img,
+      .work:focus-visible .screen img {
+        transform: scale(1.02);
+      }
+
+      .phone {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 390 / 844;
+        border-radius: 28px;
+        border: 6px solid #1d191d;
+        background: #000;
+        box-shadow:
+          0 40px 70px -25px rgba(0, 0, 0, 0.85),
+          0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+
+      .phone::before {
+        content: '';
+        position: absolute;
+        z-index: 2;
+        top: 7px;
+        left: 50%;
+        width: 32%;
+        height: 15px;
+        border-radius: 9999px;
+        background: #000;
+        transform: translateX(-50%);
+      }
+
+      .phone.no-notch::before {
+        display: none;
+      }
+
+      .phone img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+      }
+
+      /* ---------- Agent run card ---------- */
+      .agent {
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(20, 17, 20, 0.88);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.9);
+      }
+
+      .agent li {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        opacity: 0.3;
+      }
+
+      .agent li .tick {
+        display: grid;
+        place-items: center;
+        width: 1.1rem;
+        height: 1.1rem;
+        flex-shrink: 0;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
         color: transparent;
       }
 
-      @media (max-width: 767px) {
-        .wordmark {
-          font-size: 25vw;
+      .agent li:nth-child(1) {
+        animation: step1 4s infinite;
+      }
+      .agent li:nth-child(2) {
+        animation: step2 4s infinite;
+      }
+      .agent li:nth-child(3) {
+        animation: step3 4s infinite;
+      }
+      .agent li:nth-child(4) {
+        animation: step4 4s infinite;
+      }
+      .agent li:nth-child(1) .tick {
+        animation: tick1 4s infinite;
+      }
+      .agent li:nth-child(2) .tick {
+        animation: tick2 4s infinite;
+      }
+      .agent li:nth-child(3) .tick {
+        animation: tick3 4s infinite;
+      }
+      .agent li:nth-child(4) .tick {
+        animation: tick4 4s infinite;
+      }
+
+      @keyframes step1 {
+        0%,
+        4% {
+          opacity: 0.3;
         }
-      }
-
-      .spin {
-        animation: spin 28s linear infinite;
-      }
-
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
+        8%,
+        90% {
+          opacity: 1;
         }
-      }
-
-      .pulse-dot {
-        position: relative;
-        width: 0.5rem;
-        height: 0.5rem;
-        border-radius: 9999px;
-        background: #4ade80;
-      }
-
-      .pulse-dot::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: inherit;
-        animation: ping 2.4s var(--ease) infinite;
-      }
-
-      @keyframes ping {
-        75%,
         100% {
-          transform: scale(2.6);
-          opacity: 0;
+          opacity: 0.3;
+        }
+      }
+      @keyframes step2 {
+        0%,
+        22% {
+          opacity: 0.3;
+        }
+        26%,
+        90% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.3;
+        }
+      }
+      @keyframes step3 {
+        0%,
+        42% {
+          opacity: 0.3;
+        }
+        46%,
+        90% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.3;
+        }
+      }
+      @keyframes step4 {
+        0%,
+        62% {
+          opacity: 0.3;
+        }
+        66%,
+        90% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.3;
+        }
+      }
+      @keyframes tick1 {
+        0%,
+        18% {
+          background: transparent;
+          color: transparent;
+          border-color: rgba(255, 255, 255, 0.25);
+        }
+        22%,
+        90% {
+          background: #d20257;
+          color: #fff;
+          border-color: #d20257;
+        }
+      }
+      @keyframes tick2 {
+        0%,
+        38% {
+          background: transparent;
+          color: transparent;
+          border-color: rgba(255, 255, 255, 0.25);
+        }
+        42%,
+        90% {
+          background: #d20257;
+          color: #fff;
+          border-color: #d20257;
+        }
+      }
+      @keyframes tick3 {
+        0%,
+        58% {
+          background: transparent;
+          color: transparent;
+          border-color: rgba(255, 255, 255, 0.25);
+        }
+        62%,
+        90% {
+          background: #d20257;
+          color: #fff;
+          border-color: #d20257;
+        }
+      }
+      @keyframes tick4 {
+        0%,
+        76% {
+          background: transparent;
+          color: transparent;
+          border-color: rgba(255, 255, 255, 0.25);
+        }
+        80%,
+        90% {
+          background: #22c55e;
+          color: #0b0a0b;
+          border-color: #22c55e;
         }
       }
 
-      /* Crossing tapes */
-      .tape {
-        position: absolute;
-        left: -5%;
-        width: 110%;
-        top: calc(50% - 1.9rem);
+      /* ---------- Band ---------- */
+      .band {
         overflow: hidden;
         white-space: nowrap;
       }
 
-      .tape-track {
+      .band-track {
         display: flex;
         width: max-content;
-        animation: marquee 48s linear infinite;
+        animation: marquee 55s linear infinite;
       }
 
-      .tape-reverse .tape-track {
-        animation-direction: reverse;
+      .band:hover .band-track {
+        animation-play-state: paused;
       }
 
       @keyframes marquee {
@@ -201,75 +419,58 @@
         }
       }
 
-      /* Project cards */
-      .card {
+      /* ---------- Panels & cards ---------- */
+      .panel {
         position: relative;
         isolation: isolate;
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        height: 100%;
-        padding: 1.25rem;
-        border-radius: 1.75rem;
-        background: #121012;
-        border: 1px solid var(--line);
         overflow: hidden;
-        transition: border-color 0.4s var(--ease);
+        border-radius: 1.75rem;
+        border: 1px solid var(--line);
+        background: var(--panel);
       }
 
-      .card::before {
+      .panel-ground {
+        background:
+          radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 /
+            18px 18px,
+          #0e0c0e;
+      }
+
+      .work {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition:
+          border-color 0.4s var(--ease),
+          transform 0.4s var(--ease);
+      }
+
+      .work::before {
         content: '';
         position: absolute;
         inset: 0;
         z-index: -1;
         opacity: 0;
         background: radial-gradient(
-          520px circle at var(--x, 50%) var(--y, 0%),
-          rgba(236, 72, 153, 0.18),
+          560px circle at var(--x, 50%) var(--y, 0%),
+          rgba(210, 2, 87, 0.2),
           transparent 45%
         );
         transition: opacity 0.4s var(--ease);
       }
 
-      .card:hover,
-      .card:focus-visible {
-        border-color: rgba(236, 72, 153, 0.5);
-        outline: none;
+      .work:hover,
+      .work:focus-visible {
+        border-color: rgba(255, 79, 147, 0.45);
+        transform: translateY(-2px);
       }
 
-      .card:hover::before,
-      .card:focus-visible::before {
+      .work:hover::before,
+      .work:focus-visible::before {
         opacity: 1;
       }
 
-      .card-visual {
-        position: relative;
-        display: grid;
-        place-items: center;
-        flex: 1;
-        min-height: 15rem;
-        border-radius: 1.25rem;
-        border: 1px solid var(--line);
-        background:
-          radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 /
-            18px 18px,
-          #0c0b0c;
-        overflow: hidden;
-      }
-
-      .card-visual > * {
-        transition: transform 0.6s var(--ease);
-      }
-
-      .card:hover .card-visual > * {
-        transform: scale(1.04);
-      }
-
-      .card:hover .poster {
-        transform: rotate(0deg) scale(1.04);
-      }
-
-      .arrow {
+      .visit {
         display: grid;
         place-items: center;
         width: 2.75rem;
@@ -280,79 +481,107 @@
         transition: all 0.4s var(--ease);
       }
 
-      .arrow svg {
-        transform: rotate(-45deg);
+      .visit svg {
         transition: transform 0.4s var(--ease);
       }
 
-      .card:hover .arrow {
-        background: var(--hot);
-        border-color: var(--hot);
-        color: var(--bg);
+      .work:hover .visit,
+      .work:focus-visible .visit {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
       }
 
-      .card:hover .arrow svg {
-        transform: rotate(0deg);
+      .work:hover .visit svg,
+      .work:focus-visible .visit svg {
+        transform: rotate(45deg);
       }
 
-      .chip {
-        border: 1px solid var(--line);
+      .new {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--brand-light);
+        font-weight: 500;
+      }
+
+      .new::before {
+        content: '';
+        width: 6px;
+        height: 6px;
         border-radius: 9999px;
-        padding: 0.25rem 0.7rem;
-        font-family: 'Geist Mono', monospace;
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--muted);
+        background: currentColor;
+        box-shadow: 0 0 0 3px rgba(255, 79, 147, 0.2);
       }
 
-      /* Stack list */
-      .stack-item {
+      /* ---------- Tool icons ---------- */
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .tool {
         display: grid;
-        grid-template-columns: 2.75rem 1fr;
-        align-items: baseline;
-        padding: 1rem 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .stack-item .idx {
-        font-family: 'Geist Mono', monospace;
-        font-size: 0.75rem;
-        color: var(--muted);
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.9rem;
+        border: 1px solid var(--line);
+        background: #1a171a;
         transition:
-          color 0.3s,
+          border-color 0.3s var(--ease),
           transform 0.3s var(--ease);
       }
 
-      .stack-item .name {
-        font-weight: 500;
-        font-size: 1.125rem;
-        letter-spacing: -0.01em;
+      .tool svg {
+        width: 1.35rem;
+        height: 1.35rem;
+      }
+
+      .tool:hover {
+        border-color: rgba(255, 79, 147, 0.45);
+        transform: translateY(-2px);
+      }
+
+      .stack-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--line);
         transition: color 0.3s;
       }
 
-      .stack-item:hover .idx {
-        color: var(--hot);
-        transform: translateX(4px);
+      .stack-row span:first-child {
+        font-weight: 500;
       }
 
-      .stack-item:hover .name {
+      .stack-row span:last-child {
+        font-size: 0.875rem;
+        color: var(--muted);
+        text-align: right;
+      }
+
+      .stack-row:hover span:first-child {
         color: var(--soft);
       }
 
-      /* Scroll reveal */
-      .js [data-reveal] {
-        opacity: 0;
-        transform: translateY(18px);
+      /* ---------- Buttons ---------- */
+      .btn {
         transition:
-          opacity 0.9s var(--ease),
-          transform 0.9s var(--ease);
-        transition-delay: var(--d, 0ms);
+          background-color 0.25s var(--ease),
+          border-color 0.25s var(--ease),
+          transform 0.25s var(--ease);
       }
 
-      .js [data-reveal].in {
-        opacity: 1;
-        transform: none;
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn:active {
+        transform: translateY(0) scale(0.98);
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -367,47 +596,52 @@
           transition: none !important;
         }
 
-        .js [data-reveal] {
+        .agent li {
           opacity: 1;
-          transform: none;
         }
       }
     </style>
   </head>
 
   <body class="font-sans antialiased">
+    <a
+      href="#work"
+      class="sr-only z-[70] rounded-full bg-brand px-5 py-3 font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >Skip to work</a
+    >
+
     <!-- NAV -->
     <header class="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav
-        class="flex items-center gap-1 rounded-full border border-white/10 bg-black/50 p-1.5 pl-3 shadow-2xl shadow-black/40 backdrop-blur-xl"
+        class="flex items-center gap-1 rounded-full border border-white/10 bg-black/60 p-1.5 pl-2 shadow-2xl shadow-black/40 backdrop-blur-xl"
+        aria-label="Main"
       >
         <a
           href="#top"
-          class="mr-3 flex items-center gap-2 font-semibold tracking-tight"
+          class="mr-2 flex h-11 items-center gap-2.5 pr-2 font-semibold tracking-tight"
         >
-          <svg viewBox="0 0 64 64" class="h-7 w-7" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="#ec4899" />
-            <path
-              d="M22 50V20a6 6 0 0 1 6-6h14v8H31v6h10v8H31v14z"
-              fill="#0a090a"
-            />
-          </svg>
-          frexity
+          <img src="public/logo.png" alt="" class="h-9 w-9 rounded-[10px]" />
+          Frexity
         </a>
         <a
+          href="#services"
+          class="hidden h-11 items-center rounded-full px-4 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white md:flex"
+          >Services</a
+        >
+        <a
           href="#work"
-          class="hidden rounded-full px-4 py-2 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white sm:block"
+          class="hidden h-11 items-center rounded-full px-4 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white sm:flex"
           >Work</a
         >
         <a
           href="#stack"
-          class="hidden rounded-full px-4 py-2 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white sm:block"
+          class="hidden h-11 items-center rounded-full px-4 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white md:flex"
           >Stack</a
         >
         <a
           href="#contact"
-          class="ml-1 rounded-full bg-pink-500 px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-pink-300"
-          >Let's talk</a
+          class="btn ml-1 flex h-11 items-center rounded-full bg-brand px-5 text-sm font-medium text-white hover:bg-brand-light"
+          >Start a project</a
         >
       </nav>
     </header>
@@ -416,927 +650,1501 @@
       <!-- HERO -->
       <section
         id="top"
-        class="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-10 pt-32"
+        class="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-32 lg:pb-20"
       >
         <div class="hero-grid" aria-hidden="true"></div>
         <div
-          class="blob -right-40 -top-48 h-[26rem] w-[26rem] bg-pink-700/40 md:h-[44rem] md:w-[44rem] md:bg-pink-700/60"
+          class="glow -right-40 -top-56 h-[36rem] w-[36rem] bg-brand/45 md:h-[52rem] md:w-[52rem]"
           aria-hidden="true"
         ></div>
         <div
-          class="blob -bottom-40 -left-40 h-[20rem] w-[20rem] bg-pink-900/60 [animation-delay:-8s] md:h-[30rem] md:w-[30rem] md:bg-pink-900/70"
+          class="glow -bottom-56 -left-48 h-[26rem] w-[26rem] bg-brand-deep/60"
           aria-hidden="true"
         ></div>
 
-        <div class="relative mx-auto w-full max-w-[1400px] px-5 md:px-10">
-          <div
-            data-reveal
-            class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-white/70"
-          >
-            <span class="pulse-dot"></span>
-            Available for freelance &amp; startup work
-          </div>
+        <div
+          class="relative mx-auto grid w-full max-w-[1400px] items-center gap-16 px-5 md:px-10 lg:grid-cols-12 lg:gap-10"
+        >
+          <div class="lg:col-span-6">
+            <p
+              data-enter
+              class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-2 pr-4 text-sm text-white/75"
+            >
+              <span class="relative flex h-2 w-2">
+                <span
+                  class="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60 [animation-iteration-count:3]"
+                ></span>
+                <span
+                  class="relative inline-flex h-2 w-2 rounded-full bg-green-400"
+                ></span>
+              </span>
+              Taking on new projects
+            </p>
 
-          <div class="relative mt-8">
-            <h1 data-reveal style="--d: 80ms" class="wordmark -ml-[0.04em]">
-              Frexity<span
-                class="text-pink-500 [-webkit-text-fill-color:#ec4899]"
-                >.</span
+            <h1
+              data-enter
+              style="--d: 80ms"
+              class="mt-7 text-[clamp(2.75rem,6vw,5.75rem)] font-bold leading-[0.95] tracking-[-0.045em]"
+            >
+              Web apps, mobile apps &amp;
+              <span
+                class="font-serif font-normal italic tracking-[-0.02em] text-brand-light whitespace-nowrap"
+                >AI agents.</span
               >
             </h1>
 
-            <div
-              class="pointer-events-none absolute -top-10 right-0 hidden h-36 w-36 lg:block xl:h-44 xl:w-44"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 200 200" class="spin h-full w-full">
-                <defs>
-                  <path
-                    id="ring"
-                    d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"
-                  />
-                </defs>
-                <circle
-                  cx="100"
-                  cy="100"
-                  r="99"
-                  fill="#0a090a"
-                  stroke="rgba(255,255,255,.14)"
-                />
-                <text
-                  font-family="Geist Mono, monospace"
-                  font-size="14"
-                  fill="#f6eef2"
-                >
-                  <textPath
-                    href="#ring"
-                    textLength="500"
-                    lengthAdjust="spacing"
-                  >
-                    MICRO SOFTWARE STUDIO ✦ HONG KONG ✦
-                  </textPath>
-                </text>
-              </svg>
-              <div
-                class="absolute inset-[28%] grid place-items-center rounded-full bg-pink-500 text-ink"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  class="h-7 w-7"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M7 7l10 10M17 7v10H7" />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-10 grid items-end gap-8 md:mt-14 md:grid-cols-12">
             <p
-              data-reveal
+              data-enter
               style="--d: 160ms"
-              class="text-2xl leading-[1.15] tracking-tight text-white/90 md:col-span-8 md:text-4xl lg:col-span-7"
+              class="mt-7 max-w-xl text-lg leading-relaxed text-white/70 md:text-xl"
             >
-              A micro software studio building
-              <em class="font-serif text-[1.15em] text-pink-300"
-                >sharp, fast</em
-              >
-              products with Ruby on Rails &amp; React / React Native
-              <span class="text-muted">(TypeScript)</span>.
+              Frexity is a micro software studio in Hong Kong. We design, build
+              and run web apps, iOS &amp; Android apps and AI automation, on
+              Ruby on Rails, React and React Native.
             </p>
+
             <div
-              data-reveal
+              data-enter
               style="--d: 240ms"
-              class="flex flex-wrap gap-3 md:col-span-4 md:justify-end lg:col-span-5"
+              class="mt-9 flex flex-wrap gap-3"
             >
-              <a
-                href="#work"
-                class="group inline-flex items-center gap-2 rounded-full bg-pink-500 px-6 py-3.5 font-medium text-ink transition-colors hover:bg-pink-300"
-              >
-                See the work
-                <svg
-                  viewBox="0 0 24 24"
-                  class="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M12 5v14M5 12l7 7 7-7" />
-                </svg>
-              </a>
               <a
                 href="#contact"
-                class="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 font-medium transition-colors hover:border-white/40 hover:bg-white/5"
+                class="btn inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-medium text-white shadow-lg shadow-brand/30 hover:bg-brand-light"
               >
-                Get in touch
+                Start a project
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-4 w-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+              <a
+                href="#work"
+                class="btn inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 font-medium hover:border-white/40 hover:bg-white/5"
+              >
+                See our products
               </a>
             </div>
+
+            <dl
+              data-enter
+              style="--d: 320ms"
+              class="mt-12 grid max-w-xl grid-cols-2 gap-x-10 gap-y-5 border-t border-white/10 pt-6 sm:grid-cols-[auto_auto_auto] sm:justify-start"
+            >
+              <div>
+                <dt class="text-sm text-muted">Live products</dt>
+                <dd class="mt-1 text-2xl font-semibold tracking-tight">6</dd>
+              </div>
+              <div>
+                <dt class="text-sm text-muted">Platforms</dt>
+                <dd class="mt-1 text-2xl font-semibold tracking-tight">
+                  Web · iOS · Android
+                </dd>
+              </div>
+              <div>
+                <dt class="text-sm text-muted">Based in</dt>
+                <dd class="mt-1 text-2xl font-semibold tracking-tight">
+                  Hong Kong
+                </dd>
+              </div>
+            </dl>
           </div>
 
-          <dl
-            data-reveal
-            style="--d: 320ms"
-            class="mt-14 grid grid-cols-2 border-t border-white/10 md:grid-cols-4"
+          <!-- Device stage -->
+          <div
+            data-enter
+            style="--d: 200ms"
+            class="relative pb-10 pl-6 sm:pl-14 lg:col-span-6 lg:pl-10"
+            aria-hidden="true"
           >
-            <div class="border-white/10 py-5 pr-4 md:border-r">
-              <dt
-                class="font-mono text-xs uppercase tracking-widest text-muted"
-              >
-                Live products
-              </dt>
-              <dd class="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
-                05
-              </dd>
+            <div class="browser">
+              <div class="browser-bar">
+                <div class="browser-dots"><i></i><i></i><i></i></div>
+                <div class="browser-url">
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="h-3 w-3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                  >
+                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  </svg>
+                  travelpetsit.com
+                </div>
+                <div class="w-10"></div>
+              </div>
+              <div class="screen">
+                <img
+                  src="public/work/travelpetsit-hero.webp"
+                  alt=""
+                  width="1200"
+                  height="750"
+                  fetchpriority="high"
+                />
+              </div>
             </div>
-            <div class="border-white/10 py-5 pl-4 md:border-r md:px-6">
-              <dt
-                class="font-mono text-xs uppercase tracking-widest text-muted"
-              >
-                Backend
-              </dt>
-              <dd class="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
-                Rails + Postgres
-              </dd>
-            </div>
+
             <div
-              class="border-t border-white/10 py-5 pr-4 md:border-r md:border-t-0 md:px-6"
+              class="phone no-notch absolute bottom-0 left-0 w-[30%] max-w-[190px]"
             >
-              <dt
-                class="font-mono text-xs uppercase tracking-widest text-muted"
-              >
-                Frontend
-              </dt>
-              <dd class="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
-                React + RN
-              </dd>
+              <img
+                src="public/work/travelpetsit-app-listing.webp"
+                alt=""
+                width="540"
+                height="1169"
+              />
             </div>
+
             <div
-              class="border-t border-white/10 py-5 pl-4 md:border-t-0 md:pl-6"
+              class="agent absolute -bottom-2 right-3 hidden w-72 p-4 text-sm sm:block lg:-right-2"
             >
-              <dt
-                class="font-mono text-xs uppercase tracking-widest text-muted"
-              >
-                Based in
-              </dt>
-              <dd class="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
-                Hong Kong
-              </dd>
+              <div class="mb-3 flex items-center justify-between">
+                <span class="font-medium">Support agent</span>
+                <span
+                  class="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-green-400"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-green-400"></span>
+                  Running
+                </span>
+              </div>
+              <ol class="space-y-2 text-white/85">
+                <li>
+                  <span class="tick"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      class="h-2.5 w-2.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    >
+                      <path d="M5 12l5 5 9-10" /></svg></span
+                  >Read ticket #2481
+                </li>
+                <li>
+                  <span class="tick"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      class="h-2.5 w-2.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    >
+                      <path d="M5 12l5 5 9-10" /></svg></span
+                  >Search help docs · 3 sources
+                </li>
+                <li>
+                  <span class="tick"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      class="h-2.5 w-2.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    >
+                      <path d="M5 12l5 5 9-10" /></svg></span
+                  >Check order status
+                </li>
+                <li>
+                  <span class="tick"
+                    ><svg
+                      viewBox="0 0 24 24"
+                      class="h-2.5 w-2.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    >
+                      <path d="M5 12l5 5 9-10" /></svg></span
+                  >Draft reply for review
+                </li>
+              </ol>
             </div>
-          </dl>
+          </div>
         </div>
       </section>
 
-      <!-- TAPES -->
-      <div class="relative h-44 overflow-hidden md:h-56" aria-hidden="true">
-        <div
-          class="tape tape-reverse rotate-[3deg] border-y border-pink-500/30 bg-pink-950 py-4 text-pink-300"
-        >
-          <div
-            class="tape-track gap-8 font-mono text-lg uppercase tracking-widest"
-          >
-            <span>Rails</span><span>✦</span><span>PostgreSQL</span><span>✦</span
-            ><span>Hotwire</span><span>✦</span><span>Sidekiq</span><span>✦</span
-            ><span>Meilisearch</span><span>✦</span><span>Stripe</span
-            ><span>✦</span><span>ImgProxy</span><span>✦</span
-            ><span>Solid Cache</span><span>✦</span><span>Rails</span
-            ><span>✦</span><span>PostgreSQL</span><span>✦</span
-            ><span>Hotwire</span><span>✦</span><span>Sidekiq</span><span>✦</span
-            ><span>Meilisearch</span><span>✦</span><span>Stripe</span
-            ><span>✦</span><span>ImgProxy</span><span>✦</span
-            ><span>Solid Cache</span><span>✦</span>
-          </div>
-        </div>
-        <div class="tape -rotate-[2deg] bg-pink-500 py-4 text-ink shadow-2xl">
-          <div
-            class="tape-track gap-8 text-2xl font-bold uppercase tracking-tight"
-          >
-            <span>React</span><span>✦</span><span>React Native</span
-            ><span>✦</span><span>TypeScript</span><span>✦</span
-            ><span>Next.js</span><span>✦</span><span>Tailwind</span
-            ><span>✦</span><span>Ruby on Rails</span><span>✦</span
-            ><span>Shipped from Hong Kong</span><span>✦</span><span>React</span
-            ><span>✦</span><span>React Native</span><span>✦</span
-            ><span>TypeScript</span><span>✦</span><span>Next.js</span
-            ><span>✦</span><span>Tailwind</span><span>✦</span
-            ><span>Ruby on Rails</span><span>✦</span
-            ><span>Shipped from Hong Kong</span><span>✦</span>
-          </div>
+      <!-- BAND -->
+      <div
+        class="band border-y border-white/10 bg-brand py-4 text-white"
+        aria-hidden="true"
+      >
+        <div class="band-track gap-10 text-2xl font-bold tracking-tight">
+          <span>Web apps</span><span class="text-brand-soft/70">✦</span
+          ><span>iOS &amp; Android</span
+          ><span class="text-brand-soft/70">✦</span><span>AI agents</span
+          ><span class="text-brand-soft/70">✦</span><span>PR automation</span
+          ><span class="text-brand-soft/70">✦</span><span>Automation</span
+          ><span class="text-brand-soft/70">✦</span><span>Ruby on Rails</span
+          ><span class="text-brand-soft/70">✦</span><span>React Native</span
+          ><span class="text-brand-soft/70">✦</span><span>TypeScript</span
+          ><span class="text-brand-soft/70">✦</span
+          ><span>Made in Hong Kong</span
+          ><span class="text-brand-soft/70">✦</span><span>Web apps</span
+          ><span class="text-brand-soft/70">✦</span
+          ><span>iOS &amp; Android</span
+          ><span class="text-brand-soft/70">✦</span><span>AI agents</span
+          ><span class="text-brand-soft/70">✦</span><span>PR automation</span
+          ><span class="text-brand-soft/70">✦</span><span>Automation</span
+          ><span class="text-brand-soft/70">✦</span><span>Ruby on Rails</span
+          ><span class="text-brand-soft/70">✦</span><span>React Native</span
+          ><span class="text-brand-soft/70">✦</span><span>TypeScript</span
+          ><span class="text-brand-soft/70">✦</span
+          ><span>Made in Hong Kong</span
+          ><span class="text-brand-soft/70">✦</span>
         </div>
       </div>
 
-      <!-- WORK -->
-      <section id="work" class="py-20 md:py-28">
+      <!-- SERVICES -->
+      <section id="services" class="py-24 md:py-32">
         <div class="mx-auto max-w-[1400px] px-5 md:px-10">
           <div
-            data-reveal
-            class="flex items-end justify-between gap-6 border-b border-white/10 pb-8"
+            class="grid gap-6 border-b border-white/10 pb-10 lg:grid-cols-12 lg:items-end"
           >
-            <div>
+            <div class="lg:col-span-7">
               <p
                 class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted"
               >
-                [ 01 — Projects ]
+                01 / Services
               </p>
               <h2
-                class="text-5xl font-bold leading-[0.9] tracking-[-0.05em] md:text-7xl lg:text-8xl"
+                class="text-5xl font-bold leading-[0.92] tracking-[-0.05em] md:text-7xl"
               >
-                Selected
-                <span class="font-serif font-normal italic text-pink-400"
-                  >work</span
+                What we
+                <span class="font-serif font-normal italic text-brand-light"
+                  >build</span
                 >
               </h2>
             </div>
-            <span class="font-mono text-sm text-muted">(05)</span>
+            <p
+              class="max-w-md text-lg text-white/65 lg:col-span-5 lg:justify-self-end"
+            >
+              Design, development and hosting, done by one small team.
+            </p>
           </div>
 
-          <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
-            <!-- EpisodeCalendar -->
-            <div data-reveal class="lg:col-span-3">
-              <a
-                class="card group"
-                href="https://episodecalendar.com"
-                target="_blank"
-                rel="noopener noreferrer"
+          <div class="mt-10 grid gap-4 lg:grid-cols-6">
+            <!-- Web apps -->
+            <article class="panel flex flex-col lg:col-span-3">
+              <div
+                class="panel-ground m-2 grid h-64 place-items-center rounded-[1.4rem] border border-white/5 p-6"
               >
-                <div class="flex items-center justify-between gap-4">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono text-xs text-muted">01</span>
-                    <span class="chip">Entertainment</span>
-                    <span class="chip">Tracking</span>
-                  </div>
-                  <span class="arrow">
+                <ul
+                  class="grid grid-cols-3 gap-3"
+                  aria-label="Rails, React, TypeScript, PostgreSQL, Tailwind and Hotwire"
+                >
+                  <li
+                    class="tool !h-16 !w-16 [&>svg]:!h-7 [&>svg]:!w-7"
+                    title="Ruby on Rails"
+                  >
                     <svg
                       viewBox="0 0 24 24"
-                      class="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
+                      fill="#D30001"
+                      role="img"
+                      aria-label="Ruby on Rails"
                     >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
+                      <path
+                        d="M.741 19.365h8.36s-1.598-7.291 3.693-10.243l.134-.066c1.286-.637 4.907-2.431 10.702 1.854.19-.159.37-.286.37-.286s-5.503-5.492-11.63-4.878c-3.079.275-6.867 3.079-9.09 6.783C1.058 16.233.741 19.365.741 19.365Zm8.804-.783a10.682 10.682 0 0 1-.127-1.333l1.143.412c.063.498.159.963.254 1.376l-1.27-.455Zm-7.799-4.317L.529 13.82c-.201.455-.423.984-.529 1.27l1.217.444c.137-.359.36-.878.529-1.269Zm7.831.296.857.677c.042-.413.116-.825.222-1.238l-.762-.603c-.137.391-.233.783-.317 1.164Zm2.042-2.646-.508-.762c.191-.243.413-.486.656-.709l.476.72a5.958 5.958 0 0 0-.624.751ZM4.19 8.878l.752.656c-.254.265-.498.551-.72.836l-.815-.698c.244-.265.508-.529.783-.794Zm9.799 1.027-.243-.73c.265-.117.571-.233.931-.339l.233.698a6.82 6.82 0 0 0-.921.371Zm3.122-.656.042-.667c.339.021.688.064 1.048.138l-.042.656a5.859 5.859 0 0 0-1.048-.127ZM8.942 6.392l-.476-.731c-.265.138-.54.286-.826.455l.487.741c.275-.169.54-.328.815-.465Zm9.217-.053.042-.709c-.095-.053-.36-.18-1.026-.371l-.043.699c.349.116.688.243 1.027.381ZM13.238 5.28h.106l-.212-.645c-.328 0-.666.021-1.016.063l.201.625a8.87 8.87 0 0 1 .921-.043Z"
+                      />
                     </svg>
-                  </span>
-                </div>
-                <div class="card-visual min-h-[18rem]">
+                  </li>
+                  <li
+                    class="tool !h-16 !w-16 [&>svg]:!h-7 [&>svg]:!w-7"
+                    title="React"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#61DAFB"
+                      role="img"
+                      aria-label="React"
+                    >
+                      <path
+                        d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"
+                      />
+                    </svg>
+                  </li>
+                  <li
+                    class="tool !h-16 !w-16 [&>svg]:!h-7 [&>svg]:!w-7"
+                    title="TypeScript"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#3178C6"
+                      role="img"
+                      aria-label="TypeScript"
+                    >
+                      <path
+                        d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"
+                      />
+                    </svg>
+                  </li>
+                  <li
+                    class="tool !h-16 !w-16 [&>svg]:!h-7 [&>svg]:!w-7"
+                    title="PostgreSQL"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#4169E1"
+                      role="img"
+                      aria-label="PostgreSQL"
+                    >
+                      <path
+                        d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"
+                      />
+                    </svg>
+                  </li>
+                  <li
+                    class="tool !h-16 !w-16 [&>svg]:!h-7 [&>svg]:!w-7"
+                    title="Tailwind CSS"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#06B6D4"
+                      role="img"
+                      aria-label="Tailwind CSS"
+                    >
+                      <path
+                        d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"
+                      />
+                    </svg>
+                  </li>
+                  <li
+                    class="tool !h-16 !w-16 [&>svg]:!h-7 [&>svg]:!w-7"
+                    title="Hotwire"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#FFE801"
+                      role="img"
+                      aria-label="Hotwire"
+                    >
+                      <path
+                        d="m16.764 6.917-3.48.81L16.32 0 7.236 11.705l4.334-.854-4.087 7.982 2.364-.532L7.456 24l7.51-8.111-2.77.64 4.568-9.612z"
+                      />
+                    </svg>
+                  </li>
+                </ul>
+              </div>
+              <div class="p-6 pt-4 md:p-8 md:pt-5">
+                <h3 class="text-2xl font-semibold tracking-[-0.03em]">
+                  Web apps &amp; SaaS
+                </h3>
+                <p class="mt-3 max-w-lg text-white/65">
+                  Rails backends with React or Hotwire front ends: accounts,
+                  payments, search, admin panels and APIs.
+                </p>
+              </div>
+            </article>
+
+            <!-- Mobile -->
+            <article class="panel flex flex-col lg:col-span-3">
+              <div
+                class="panel-ground m-2 flex h-64 items-end justify-center gap-5 overflow-hidden rounded-[1.4rem] border border-white/5 px-6 pt-8"
+              >
+                <div
+                  class="phone no-notch -mb-24 w-[34%] max-w-[150px] !rounded-b-none"
+                >
                   <img
-                    class="max-h-44 w-auto px-8"
-                    src="https://episodecalendar.com/assets/logos/logo-vertical-5e251d9139cd286407550a93c4239484dd25ef6bdfc2428ece259dddbc5ad826.png"
-                    alt="EpisodeCalendar logo"
+                    src="public/work/travelpetsit-app-listing.webp"
+                    alt="TravelPetSit app: a pet sit listing"
+                    width="540"
+                    height="1169"
                     loading="lazy"
                   />
                 </div>
-                <div>
-                  <h3 class="text-3xl font-semibold tracking-[-0.03em]">
-                    EpisodeCalendar<span class="text-muted">.com</span>
-                  </h3>
-                  <p class="mt-2 text-lg text-muted">
-                    TV show calendar and tracking website.
-                  </p>
+                <div
+                  class="phone no-notch -mb-16 w-[34%] max-w-[150px] !rounded-b-none"
+                >
+                  <img
+                    src="public/work/mappedout-countries-3.webp"
+                    alt="Mapped Out on a phone"
+                    width="480"
+                    height="1044"
+                    loading="lazy"
+                  />
                 </div>
-              </a>
-            </div>
+              </div>
+              <div class="p-6 pt-4 md:p-8 md:pt-5">
+                <h3 class="text-2xl font-semibold tracking-[-0.03em]">
+                  Mobile apps
+                </h3>
+                <p class="mt-3 max-w-lg text-white/65">
+                  iOS and Android from one React Native codebase, sharing the
+                  same API as your web app.
+                </p>
+              </div>
+            </article>
 
-            <!-- CityArt -->
-            <div data-reveal style="--d: 80ms" class="lg:col-span-3">
-              <a
-                class="card group"
-                href="https://cityartco.com"
-                target="_blank"
-                rel="noopener noreferrer"
+            <!-- AI agents -->
+            <article class="panel flex flex-col lg:col-span-4">
+              <div
+                class="panel-ground m-2 grid min-h-[17rem] lg:h-[19rem] place-items-center rounded-[1.4rem] border border-white/5 p-4 md:p-8"
               >
-                <div class="flex items-center justify-between gap-4">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono text-xs text-muted">02</span>
-                    <span class="chip">E-commerce</span>
-                    <span class="chip">Maps</span>
-                    <span class="chip !border-pink-500/40 !text-pink-300"
-                      >New</span
+                <svg
+                  viewBox="0 0 600 240"
+                  class="w-full max-w-[38rem]"
+                  role="img"
+                  aria-label="An agent workflow: a new ticket goes to an AI agent, which searches docs, looks up the order and drafts a reply"
+                >
+                  <g
+                    fill="none"
+                    stroke="rgba(255,255,255,.14)"
+                    stroke-width="1.5"
+                  >
+                    <path id="p0" d="M140 120 H212" />
+                    <path id="p1" d="M362 120 C396 120 396 40 430 40" />
+                    <path id="p2" d="M362 120 H430" />
+                    <path id="p3" d="M362 120 C396 120 396 200 430 200" />
+                  </g>
+                  <g font-family="Geist, sans-serif" font-size="14">
+                    <rect
+                      x="10"
+                      y="94"
+                      width="130"
+                      height="52"
+                      rx="12"
+                      fill="#1a171a"
+                      stroke="rgba(255,255,255,.12)"
+                    />
+                    <text
+                      x="75"
+                      y="117"
+                      text-anchor="middle"
+                      fill="#8f838b"
+                      font-size="11"
+                      font-family="Geist Mono, monospace"
                     >
-                  </div>
-                  <span class="arrow">
-                    <svg
-                      viewBox="0 0 24 24"
-                      class="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
+                      TRIGGER
+                    </text>
+                    <text x="75" y="135" text-anchor="middle" fill="#f7eef2">
+                      New ticket
+                    </text>
+
+                    <rect
+                      x="212"
+                      y="78"
+                      width="150"
+                      height="84"
+                      rx="16"
+                      fill="#d20257"
+                    />
+                    <text
+                      x="287"
+                      y="114"
+                      text-anchor="middle"
+                      fill="#fff"
+                      font-size="17"
+                      font-weight="600"
                     >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </div>
-                <div class="card-visual min-h-[18rem] py-8">
+                      AI agent
+                    </text>
+                    <text
+                      x="287"
+                      y="136"
+                      text-anchor="middle"
+                      fill="#f8cbdf"
+                      font-size="12"
+                    >
+                      plans · calls tools
+                    </text>
+
+                    <rect
+                      x="430"
+                      y="18"
+                      width="160"
+                      height="44"
+                      rx="12"
+                      fill="#1a171a"
+                      stroke="rgba(255,255,255,.12)"
+                    />
+                    <text x="510" y="45" text-anchor="middle" fill="#f7eef2">
+                      Search help docs
+                    </text>
+                    <rect
+                      x="430"
+                      y="98"
+                      width="160"
+                      height="44"
+                      rx="12"
+                      fill="#1a171a"
+                      stroke="rgba(255,255,255,.12)"
+                    />
+                    <text x="510" y="125" text-anchor="middle" fill="#f7eef2">
+                      Look up order
+                    </text>
+                    <rect
+                      x="430"
+                      y="178"
+                      width="160"
+                      height="44"
+                      rx="12"
+                      fill="#1a171a"
+                      stroke="rgba(255,255,255,.12)"
+                    />
+                    <text x="510" y="205" text-anchor="middle" fill="#f7eef2">
+                      Draft reply
+                    </text>
+                  </g>
+                  <g fill="#ff4f93">
+                    <circle r="4">
+                      <animateMotion dur="3s" repeatCount="indefinite">
+                        <mpath href="#p0" />
+                      </animateMotion>
+                    </circle>
+                    <circle r="4">
+                      <animateMotion
+                        dur="3s"
+                        begin="0.6s"
+                        repeatCount="indefinite"
+                      >
+                        <mpath href="#p1" />
+                      </animateMotion>
+                    </circle>
+                    <circle r="4">
+                      <animateMotion
+                        dur="3s"
+                        begin="0.9s"
+                        repeatCount="indefinite"
+                      >
+                        <mpath href="#p2" />
+                      </animateMotion>
+                    </circle>
+                    <circle r="4">
+                      <animateMotion
+                        dur="3s"
+                        begin="1.2s"
+                        repeatCount="indefinite"
+                      >
+                        <mpath href="#p3" />
+                      </animateMotion>
+                    </circle>
+                  </g>
+                </svg>
+              </div>
+              <div class="p-6 pt-4 md:p-8 md:pt-5">
+                <h3
+                  class="text-2xl font-semibold tracking-[-0.03em] md:text-3xl"
+                >
+                  AI agents &amp; automation
+                </h3>
+                <p class="mt-3 max-w-2xl text-white/65">
+                  Agents that read your data and use your tools: support triage,
+                  lead research, internal workflows. Built on Claude and OpenAI
+                  models, with logs and human review.
+                </p>
+              </div>
+            </article>
+
+            <!-- Dev workflow -->
+            <article class="panel flex flex-col lg:col-span-2">
+              <div
+                class="panel-ground m-2 flex min-h-[17rem] lg:h-[19rem] flex-col justify-center gap-3 rounded-[1.4rem] border border-white/5 p-5 text-sm"
+              >
+                <div
+                  class="flex items-center gap-3 rounded-xl border border-white/10 bg-[#1a171a] px-3.5 py-2.5"
+                >
                   <svg
-                    viewBox="0 0 200 260"
-                    class="poster h-60 w-auto -rotate-[5deg] rounded-sm shadow-2xl shadow-pink-950/60"
+                    viewBox="0 0 24 24"
+                    class="h-4 w-4 shrink-0 text-green-400"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <defs>
-                      <clipPath id="map-clip">
-                        <rect x="14" y="14" width="172" height="182" />
-                      </clipPath>
-                    </defs>
-                    <rect width="200" height="260" fill="#fbeef3" />
-                    <g clip-path="url(#map-clip)">
-                      <rect
-                        x="14"
-                        y="14"
-                        width="172"
-                        height="182"
-                        fill="#f7dde8"
-                      />
-                      <path
-                        d="M0 150 C40 132 80 168 120 150 S180 132 200 142 V200 H0Z"
-                        fill="#f9a8d4"
-                      />
-                      <g
-                        fill="none"
-                        stroke="#831843"
-                        stroke-linecap="round"
-                        opacity=".85"
-                      >
-                        <path d="M0 58 L200 38" stroke-width="3" />
-                        <path d="M0 104 L200 88" stroke-width="1.6" />
-                        <path d="M52 0 L78 150" stroke-width="2.6" />
-                        <path d="M128 0 L140 146" stroke-width="1.4" />
-                        <path d="M0 20 L200 170" stroke-width="1" />
-                        <path d="M170 0 L100 150" stroke-width="1.8" />
-                        <path
-                          d="M0 80 C60 70 110 120 200 110"
-                          stroke-width="1"
-                        />
-                      </g>
-                      <g
-                        fill="none"
-                        stroke="#be185d"
-                        stroke-linecap="round"
-                        stroke-width=".6"
-                        opacity=".55"
-                      >
-                        <path d="M0 30 L200 16" />
-                        <path d="M0 44 L200 28" />
-                        <path d="M0 72 L200 54" />
-                        <path d="M0 90 L200 72" />
-                        <path d="M0 120 L200 102" />
-                        <path d="M0 134 L200 118" />
-                        <path d="M30 0 L50 150" />
-                        <path d="M40 0 L64 150" />
-                        <path d="M68 0 L92 150" />
-                        <path d="M90 0 L106 150" />
-                        <path d="M106 0 L118 150" />
-                        <path d="M150 0 L160 146" />
-                        <path d="M164 0 L176 146" />
-                        <path d="M20 0 L36 150" />
-                      </g>
-                      <circle cx="96" cy="84" r="5" fill="#ec4899" />
-                      <circle
-                        cx="96"
-                        cy="84"
-                        r="11"
-                        fill="none"
-                        stroke="#ec4899"
-                        stroke-width="1.2"
-                      />
-                    </g>
-                    <text
-                      x="100"
-                      y="224"
-                      text-anchor="middle"
-                      font-family="Geist, sans-serif"
-                      font-weight="700"
-                      font-size="17"
-                      letter-spacing="6"
-                      fill="#831843"
-                    >
-                      HONG KONG
-                    </text>
-                    <text
-                      x="100"
-                      y="242"
-                      text-anchor="middle"
-                      font-family="Geist Mono, monospace"
-                      font-size="7"
-                      letter-spacing="1.5"
-                      fill="#be185d"
-                    >
-                      22.3193° N / 114.1694° E
-                    </text>
+                    <circle cx="6" cy="6" r="2.5" />
+                    <circle cx="6" cy="18" r="2.5" />
+                    <circle cx="18" cy="18" r="2.5" />
+                    <path
+                      d="M6 8.5v7M18 15.5V9a3 3 0 0 0-3-3h-4M13 3.5 10.5 6 13 8.5"
+                    />
                   </svg>
+                  <span class="truncate text-white/85"
+                    >Add sitter availability calendar</span
+                  >
+                  <span class="ml-auto font-mono text-[11px] text-muted"
+                    >#214</span
+                  >
                 </div>
+                <div
+                  class="rounded-xl border border-white/10 bg-[#1a171a] px-4 py-3"
+                >
+                  <div class="mb-1.5 flex items-center gap-2 text-[12px]">
+                    <span
+                      class="grid h-5 w-5 place-items-center rounded-md bg-brand font-mono text-[9px] font-medium text-white"
+                      >AI</span
+                    >
+                    <span class="font-medium text-white/90">Review agent</span>
+                    <span class="text-muted">commented</span>
+                  </div>
+                  <p class="text-white/75">
+                    N+1 query in
+                    <code class="font-mono text-[12px] text-brand-soft"
+                      >sitters#index</code
+                    >. Preload
+                    <code class="font-mono text-[12px] text-brand-soft"
+                      >:availabilities</code
+                    >?
+                  </p>
+                </div>
+                <div
+                  class="flex items-center gap-2 px-1 text-[12px] text-white/70"
+                >
+                  <span class="font-mono text-muted">PET-88</span>
+                  <span
+                    class="rounded-full border border-white/10 px-2 py-0.5 text-muted line-through"
+                    >In progress</span
+                  >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="h-3.5 w-3.5 text-muted"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                  <span
+                    class="rounded-full bg-brand/20 px-2 py-0.5 text-brand-soft"
+                    >In review</span
+                  >
+                </div>
+              </div>
+              <div class="p-6 pt-4 md:p-8 md:pt-5">
+                <h3 class="text-2xl font-semibold tracking-[-0.03em]">
+                  Dev workflow automation
+                </h3>
+                <p class="mt-3 text-white/65">
+                  Agents that review pull requests, triage new issues and keep
+                  tickets and boards up to date.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section id="work" class="border-t border-white/10 py-24 md:py-32">
+        <div class="mx-auto max-w-[1400px] px-5 md:px-10">
+          <div class="border-b border-white/10 pb-10">
+            <p
+              class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted"
+            >
+              02 / Work
+            </p>
+            <h2
+              class="text-5xl font-bold leading-[0.92] tracking-[-0.05em] md:text-7xl"
+            >
+              Products we
+              <span class="font-serif font-normal italic text-brand-light"
+                >built &amp; run</span
+              >
+            </h2>
+          </div>
+
+          <div class="mt-10 grid gap-4 md:grid-cols-2">
+            <a
+              class="panel work group md:col-span-2"
+              href="https://staging-app.travelpetsit.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div
+                class="panel-ground relative m-2 flex h-[17rem] items-end justify-center gap-4 overflow-hidden rounded-[1.4rem] border border-white/5 px-3 pt-6 md:h-[34rem] md:px-4 md:pt-14 md:gap-8 md:pt-14"
+              >
+                <div
+                  class="phone no-notch -mb-14 w-[32%] max-w-[250px] sm:w-[24%] md:-mb-36 !rounded-b-none"
+                >
+                  <img
+                    src="public/work/travelpetsit-app-search.webp"
+                    alt=""
+                    width="TravelPetSit app: searching for sits"
+                    height="1174"
+                    loading="lazy"
+                  />
+                </div>
+                <div
+                  class="phone no-notch -mb-3 w-[32%] max-w-[250px] sm:w-[24%] md:-mb-16 !rounded-b-none"
+                >
+                  <img
+                    src="public/work/travelpetsit-app-map.webp"
+                    alt=""
+                    width="TravelPetSit app: sits on a map of Europe"
+                    height="1174"
+                    loading="lazy"
+                  />
+                </div>
+                <div
+                  class="phone no-notch -mb-14 w-[32%] max-w-[250px] sm:w-[24%] md:-mb-36 !rounded-b-none"
+                >
+                  <img
+                    src="public/work/travelpetsit-app-chat.webp"
+                    alt=""
+                    width="TravelPetSit app: chatting with a pet owner"
+                    height="1174"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div
+                class="flex flex-1 items-start justify-between gap-6 p-6 md:p-8"
+              >
                 <div>
-                  <h3 class="text-3xl font-semibold tracking-[-0.03em]">
+                  <p
+                    class="flex flex-wrap items-center gap-x-3 text-sm text-muted"
+                  >
+                    <span>01 — Pets · Travel · Web, iOS &amp; Android</span
+                    ><span class="new">New</span>
+                  </p>
+                  <h3
+                    class="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-4xl"
+                  >
+                    TravelPetSit<span class="text-muted">.com</span>
+                  </h3>
+                  <p class="mt-2 max-w-xl text-lg text-white/65">
+                    Owners travel knowing their pets are home and happy. Sitters
+                    stay for free in return for the care.
+                  </p>
+                </div>
+                <span class="visit"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    class="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" /></svg
+                ></span>
+              </div>
+            </a>
+
+            <a
+              class="panel work group grid md:col-span-2 lg:grid-cols-12"
+              href="https://mappedoutapp.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div
+                class="order-2 flex items-start justify-between gap-6 p-6 md:p-8 lg:order-1 lg:col-span-5 lg:flex-col lg:justify-center lg:p-12"
+              >
+                <div>
+                  <img
+                    src="public/work/mappedout-icon.webp"
+                    alt=""
+                    width="64"
+                    height="64"
+                    class="mb-6 hidden h-16 w-16 rounded-2xl border border-white/10 lg:block"
+                  />
+                  <p
+                    class="flex flex-wrap items-center gap-x-3 text-sm text-muted"
+                  >
+                    <span>02 — Travel · iOS &amp; Android</span
+                    ><span class="new">New</span>
+                  </p>
+                  <h3
+                    class="mt-2 text-3xl font-semibold tracking-[-0.03em] md:text-4xl"
+                  >
+                    Mapped Out
+                  </h3>
+                  <p class="mt-2 max-w-md text-lg text-white/65">
+                    Map your travels: countries, flights and cities on an
+                    interactive 2D or 3D map. Works offline.
+                  </p>
+                </div>
+                <span class="visit"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    class="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" /></svg
+                ></span>
+              </div>
+              <div
+                class="panel-ground order-1 m-2 flex h-[16rem] items-end justify-center gap-4 overflow-hidden rounded-[1.4rem] border border-white/5 px-3 pt-6 md:h-[30rem] md:px-4 md:pt-10 md:gap-6 lg:order-2 lg:col-span-7"
+              >
+                <div
+                  class="phone no-notch -mb-14 w-[32%] max-w-[210px] md:-mb-32 !rounded-b-none"
+                >
+                  <img
+                    src="public/work/mappedout-countries-10.webp"
+                    alt="Mapped Out: France country details"
+                    width="480"
+                    height="1044"
+                    loading="lazy"
+                  />
+                </div>
+                <div
+                  class="phone no-notch -mb-3 w-[32%] max-w-[210px] md:-mb-12 !rounded-b-none"
+                >
+                  <img
+                    src="public/work/mappedout-flights-3.webp"
+                    alt="Mapped Out: flight routes and history"
+                    width="480"
+                    height="1044"
+                    loading="lazy"
+                  />
+                </div>
+                <div
+                  class="phone no-notch -mb-14 w-[32%] max-w-[210px] md:-mb-32 !rounded-b-none"
+                >
+                  <img
+                    src="public/work/mappedout-cities-10.webp"
+                    alt="Mapped Out: adding a city"
+                    width="480"
+                    height="1044"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </a>
+
+            <a
+              class="panel work group"
+              href="https://cityartco.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div
+                class="panel-ground relative m-2 overflow-hidden rounded-[1.4rem] border border-white/5 px-5 pt-6 md:px-9 md:pt-9"
+              >
+                <div class="browser rounded-b-none">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><i></i><i></i><i></i></div>
+                    <div class="browser-url">cityartco.com</div>
+                    <div class="hidden w-10 sm:block"></div>
+                  </div>
+                  <div class="screen">
+                    <img
+                      src="public/work/cityart-hero.webp"
+                      alt="CityArt home page: create custom city map posters"
+                      width="1100"
+                      height="688"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="phone absolute -bottom-10 right-4 w-[24%] max-w-[130px] md:right-6"
+                >
+                  <img
+                    src="public/work/cityart-mobile.webp"
+                    alt=""
+                    width="540"
+                    height="1169"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div
+                class="flex flex-1 items-start justify-between gap-6 p-6 md:p-8"
+              >
+                <div>
+                  <p
+                    class="flex flex-wrap items-center gap-x-3 text-sm text-muted"
+                  >
+                    <span>03 — E-commerce · Maps</span
+                    ><span class="new">New</span>
+                  </p>
+                  <h3
+                    class="mt-2 text-2xl md:text-3xl font-semibold tracking-[-0.03em]"
+                  >
                     CityArt<span class="text-muted">co.com</span>
                   </h3>
-                  <p class="mt-2 text-lg text-muted">
+                  <p class="mt-2 text-white/65">
                     Custom city map posters &amp; art prints, designed in a
                     browser studio.
                   </p>
                 </div>
-              </a>
-            </div>
+                <span class="visit"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    class="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" /></svg
+                ></span>
+              </div>
+            </a>
 
-            <!-- TravelPetSit -->
-            <div data-reveal class="lg:col-span-2">
-              <a
-                class="card group"
-                href="https://travelpetsit.com"
-                target="_blank"
-                rel="noopener noreferrer"
+            <a
+              class="panel work group"
+              href="https://emaillist.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div
+                class="panel-ground relative m-2 overflow-hidden rounded-[1.4rem] border border-white/5 px-5 pt-6 md:px-9 md:pt-9"
               >
-                <div class="flex items-center justify-between gap-4">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono text-xs text-muted">03</span>
-                    <span class="chip">Pets</span>
-                    <span class="chip !border-pink-500/40 !text-pink-300"
-                      >New</span
-                    >
+                <div class="browser rounded-b-none">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><i></i><i></i><i></i></div>
+                    <div class="browser-url">emaillist.dev</div>
+                    <div class="hidden w-10 sm:block"></div>
                   </div>
-                  <span class="arrow">
-                    <svg
-                      viewBox="0 0 24 24"
-                      class="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </div>
-                <div class="card-visual">
-                  <div class="flex flex-col items-center">
-                    <div class="relative">
-                      <svg
-                        viewBox="0 0 220 90"
-                        class="absolute -top-10 left-1/2 w-56 -translate-x-1/2"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M10 80 C60 0 160 0 210 80"
-                          stroke="#f9a8d4"
-                          stroke-width="1.5"
-                          stroke-dasharray="4 6"
-                          opacity=".6"
-                        />
-                        <circle cx="10" cy="80" r="3.5" fill="#f9a8d4" />
-                        <circle cx="210" cy="80" r="3.5" fill="#f9a8d4" />
-                      </svg>
-                      <div
-                        class="grid h-20 w-20 place-items-center rounded-full bg-pink-500"
-                      >
-                        <svg
-                          viewBox="0 0 64 64"
-                          class="h-10 w-10"
-                          fill="#0a090a"
-                          aria-hidden="true"
-                        >
-                          <ellipse cx="32" cy="42" rx="13" ry="11" />
-                          <ellipse
-                            cx="15"
-                            cy="27"
-                            rx="5.5"
-                            ry="7"
-                            transform="rotate(-20 15 27)"
-                          />
-                          <ellipse cx="25" cy="15" rx="5.5" ry="7.5" />
-                          <ellipse cx="39" cy="15" rx="5.5" ry="7.5" />
-                          <ellipse
-                            cx="49"
-                            cy="27"
-                            rx="5.5"
-                            ry="7"
-                            transform="rotate(20 49 27)"
-                          />
-                        </svg>
-                      </div>
-                    </div>
-                    <div class="mt-5 text-3xl font-bold tracking-[-0.04em]">
-                      Travel<span class="text-pink-400">PetSit</span>
-                    </div>
+                  <div class="screen">
+                    <img
+                      src="public/work/emaillist-desktop.webp"
+                      alt="EmailList home page: the headless email list API"
+                      width="1100"
+                      height="688"
+                      loading="lazy"
+                    />
                   </div>
                 </div>
+                <div
+                  class="phone absolute -bottom-10 right-4 w-[24%] max-w-[130px] md:right-6"
+                >
+                  <img
+                    src="public/work/emaillist-mobile.webp"
+                    alt=""
+                    width="540"
+                    height="1169"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <div
+                class="flex flex-1 items-start justify-between gap-6 p-6 md:p-8"
+              >
                 <div>
-                  <h3 class="text-2xl font-semibold tracking-[-0.03em]">
-                    TravelPetSit<span class="text-muted">.com</span>
+                  <p
+                    class="flex flex-wrap items-center gap-x-3 text-sm text-muted"
+                  >
+                    <span>04 — Developer tools · API</span
+                    ><span class="new">New</span>
+                  </p>
+                  <h3
+                    class="mt-2 text-2xl md:text-3xl font-semibold tracking-[-0.03em]"
+                  >
+                    EmailList<span class="text-muted">.dev</span>
                   </h3>
-                  <p class="mt-2 text-muted">
-                    Pet sitting for travellers: trusted care for your pets while
-                    you're away.
+                  <p class="mt-2 text-white/65">
+                    Headless email list API: contacts, lists and unsubscribe
+                    preferences over REST.
                   </p>
                 </div>
-              </a>
-            </div>
+                <span class="visit"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    class="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" /></svg
+                ></span>
+              </div>
+            </a>
 
-            <!-- TravClub -->
-            <div data-reveal style="--d: 80ms" class="lg:col-span-2">
-              <a
-                class="card group"
-                href="https://travclub.com"
-                target="_blank"
-                rel="noopener noreferrer"
+            <a
+              class="panel work group"
+              href="https://episodecalendar.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div
+                class="panel-ground relative m-2 overflow-hidden rounded-[1.4rem] border border-white/5 px-5 pt-6 md:px-9 md:pt-9"
               >
-                <div class="flex items-center justify-between gap-4">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono text-xs text-muted">04</span>
-                    <span class="chip">Community</span>
-                    <span class="chip">Travel</span>
+                <div class="browser rounded-b-none">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><i></i><i></i><i></i></div>
+                    <div class="browser-url">episodecalendar.com</div>
+                    <div class="hidden w-10 sm:block"></div>
                   </div>
-                  <span class="arrow">
-                    <svg
-                      viewBox="0 0 24 24"
-                      class="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </div>
-                <div class="card-visual">
-                  <div class="flex flex-col items-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 1136 839"
-                      width="98"
-                      height="72"
-                      class="mb-3"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fill="#4abfd6"
-                        d="m578.2 378.3-73-52.9c4.8-26 5.7-52.4 2.5-77.8 9.9 6.7 20.6 14.3 32.4 22.9q17.1 12.5 34.2 24.9c-2.6 27.2-1.3 55.2 3.9 82.9zm462 40.9 81.5 211.5c24.6 63.6 24 104.8-60.5 129.7-77.4 22.7-154.6 45.4-232.6 68.5-46.6 13.7-48.3 13.2-81.8-.7Q593.7 764.6 440.5 701c-46.1-19.2-48.9-18.9-94.9-3.7q-134.8 44.4-269.5 88.8c-78 25.7-88.3 21.1-65.2-60Q60.6 552 110.4 377.9c13 24 30.1 46.2 50.6 65.6L83.9 713.3c102.8-33.8 212.3-69.9 312.3-102.9l389.5 161.7 286.5-84.5-76.5-198.5c18.3-21.4 33.3-45 44.5-69.9z"
-                      ></path>
-                      <path
-                        fill-rule="evenodd"
-                        fill="#4abfd6"
-                        d="M387.4 124.3c6.8 3.9 13.1 8.1 19 12.7l-43.9 49.6c21.3-14.4 44.5-28.5 67.6-41.9 11-6.3 14.9 3.9 8.1 7.2l-10.2 5c49.8 55 56.7 138.3 25 212l-80.8 187.9-163.9-122.3c-78.9-58.9-114.8-159.3-65.5-244.7C192 104.5 302.1 75 387.4 124.3zM228.3 239.2c-22.1 38.4-9 87.5 29.4 109.7 38.4 22.2 87.5 9 109.7-29.4 22.2-38.4 9-87.5-29.4-109.6-38.4-22.2-87.5-9.1-109.7 29.3z"
-                      ></path>
-                      <path
-                        fill-rule="evenodd"
-                        fill="#fcfcfc"
-                        d="M870.5 121c3.9 19.6 1.7 47.4-5.4 69 18.4-25.5 28.6-49.4 28.6-70.3 0-52.8-65.3-73.3-164.6-61.2-21.7 2.6-23.8-21.9-3.5-25.7 117.6-21.6 198.1-2 198.1 57.7 0 14.1-4.5 29.5-12.9 45.8 35.6 17.9 66.7 45.9 88 82.9 58.1 100.6 15.8 218.9-77.3 288.4L728.3 651.8l-95.2-221.5c-45.9-106.7-23.3-230.3 77.2-288.4h.1c50.2-29 107.8-34.9 160.1-20.9zM768.6 242.8c-45.3 26.1-60.8 84-34.6 129.3 26.1 45.2 84 60.8 129.3 34.6 45.2-26.1 60.7-84 34.6-129.3-26.1-45.2-84-60.8-129.3-34.6z"
-                      ></path>
-                      <path
-                        fill="#fcfcfc"
-                        d="M433 7.8c2.4-1.6 4.6-3.3 7-4.9 5.8-3.6 7-3.3 16.2 1.6 30.5 16.3 59.8 32.4 90.2 47.2l2.4 1.1c23.7 11.2 3.4 1.9 8 3.7l1.1.7c16.9 7.8 2.2 1 14.1 6.5h-.1l10.4 4.6c17.7-7.1 34.8-17.2 52.6-24.3 23.5-9.5 57.9-11.8 64.4 3.5 4.4 10.5-37.6 28.6-47.3 32.7l-39.4 16.6q2.8 12 5.7 23.2c2.9 10.8 0 0 2.2 8.5 2.7 9.2 0 0 2.6 8.7 4.2 14.3 8.6 27.5 13.3 39.7q-6.5 3.8-13.1 7.6-27.1-34.2-54.1-68.4c-29.5 7.7-56.4 16.3-86.7 19.2 2 5.2 4 10.5 6 15.7 1.5 3.9 1.1 5.5-2.5 7.9-2.8 2-4.3 1.6-8.5-3.6q-7.7-9.4-15.4-18.9c-2.6-3.2-2.1-2.5-4-3.6-1.2-.7-7.2-4.3-5.3-3q-19.4-13.2-38.9-26.5 1.7-.8 3.4-1.7c5-2.5 7.9-3 17.9 2.1q13 6.7 25.9 13.3c-2.4-1.2 4.3 3.2 7.2 1.6 2.1-1.1 2.1-1.1 7.1-3.6 1.4-.7-8.6 4 8-4.3 1.6-.9 3.9-1.9 5.9-3.1 12.9-7.3 25.8-14.4 38.8-21.6C502 65.9 456.2 30.2 430 10.2"
-                      ></path>
-                    </svg>
-                    <div
-                      class="text-[34px] font-semibold leading-10 text-white"
-                      style="font-family: Signika, sans-serif"
-                    >
-                      TravClub
-                    </div>
+                  <div class="screen">
+                    <img
+                      src="public/work/episodecalendar-desktop.webp"
+                      alt="EpisodeCalendar home page: never miss an episode"
+                      width="1100"
+                      height="688"
+                      loading="lazy"
+                    />
                   </div>
                 </div>
+              </div>
+              <div
+                class="flex flex-1 items-start justify-between gap-6 p-6 md:p-8"
+              >
                 <div>
-                  <h3 class="text-2xl font-semibold tracking-[-0.03em]">
+                  <p
+                    class="flex flex-wrap items-center gap-x-3 text-sm text-muted"
+                  >
+                    <span>05 — Entertainment · Tracking</span>
+                  </p>
+                  <h3
+                    class="mt-2 text-2xl md:text-3xl font-semibold tracking-[-0.03em]"
+                  >
+                    EpisodeCalendar<span class="text-muted">.com</span>
+                  </h3>
+                  <p class="mt-2 text-white/65">
+                    TV show calendar and tracking website.
+                  </p>
+                </div>
+                <span class="visit"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    class="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" /></svg
+                ></span>
+              </div>
+            </a>
+
+            <a
+              class="panel work group"
+              href="https://travclub.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div
+                class="panel-ground relative m-2 overflow-hidden rounded-[1.4rem] border border-white/5 px-5 pt-6 md:px-9 md:pt-9"
+              >
+                <div class="browser rounded-b-none">
+                  <div class="browser-bar">
+                    <div class="browser-dots"><i></i><i></i><i></i></div>
+                    <div class="browser-url">travclub.com</div>
+                    <div class="hidden w-10 sm:block"></div>
+                  </div>
+                  <div class="screen">
+                    <img
+                      src="public/work/travclub-desktop.webp"
+                      alt="TravClub home page: find your travel buddies"
+                      width="1100"
+                      height="688"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div
+                class="flex flex-1 items-start justify-between gap-6 p-6 md:p-8"
+              >
+                <div>
+                  <p
+                    class="flex flex-wrap items-center gap-x-3 text-sm text-muted"
+                  >
+                    <span>06 — Community · Travel</span>
+                  </p>
+                  <h3
+                    class="mt-2 text-2xl md:text-3xl font-semibold tracking-[-0.03em]"
+                  >
                     TravClub<span class="text-muted">.com</span>
                   </h3>
-                  <p class="mt-2 text-muted">
-                    Community for finding travel partners.
+                  <p class="mt-2 text-white/65">
+                    Community for finding travel partners, with verified
+                    profiles and chat.
                   </p>
                 </div>
-              </a>
-            </div>
-
-            <!-- Prickkoll -->
-            <div
-              data-reveal
-              style="--d: 160ms"
-              class="md:col-span-2 lg:col-span-2"
-            >
-              <a
-                class="card group"
-                href="https://prickkoll.se"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div class="flex items-center justify-between gap-4">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-mono text-xs text-muted">05</span>
-                    <span class="chip">Health</span>
-                    <span class="chip">Sweden</span>
-                  </div>
-                  <span class="arrow">
-                    <svg
-                      viewBox="0 0 24 24"
-                      class="h-4 w-4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </span>
-                </div>
-                <div class="card-visual">
-                  <div class="relative grid place-items-center">
-                    <div
-                      class="absolute h-40 w-40 rounded-full border border-teal-500/20"
-                    ></div>
-                    <div
-                      class="absolute h-56 w-56 rounded-full border border-teal-500/10"
-                    ></div>
-                    <div
-                      class="absolute h-24 w-24 rounded-full border border-dashed border-teal-500/30"
-                    ></div>
-                    <div class="relative flex text-4xl">
-                      <span class="font-bold text-white">Prick</span>
-                      <span class="font-medium text-teal-600">koll</span>
-                    </div>
-                  </div>
-                </div>
-                <div>
-                  <h3 class="text-2xl font-semibold tracking-[-0.03em]">
-                    Prickkoll<span class="text-muted">.se</span>
-                  </h3>
-                  <p class="mt-2 text-muted">
-                    Online assessment for worrisome skin marks and dots.
-                  </p>
-                </div>
-              </a>
-            </div>
+                <span class="visit"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    class="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" /></svg
+                ></span>
+              </div>
+            </a>
           </div>
         </div>
       </section>
 
       <!-- STACK -->
-      <section id="stack" class="border-t border-white/10 py-20 md:py-28">
+      <section id="stack" class="border-t border-white/10 py-24 md:py-32">
         <div class="mx-auto max-w-[1400px] px-5 md:px-10">
-          <div data-reveal class="border-b border-white/10 pb-8">
-            <p
-              class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted"
-            >
-              [ 02 — Stack ]
-            </p>
-            <h2
-              class="text-5xl font-bold leading-[0.9] tracking-[-0.05em] md:text-7xl lg:text-8xl"
-            >
-              Tools we
-              <span class="font-serif font-normal italic text-pink-400"
-                >trust</span
+          <div
+            class="grid gap-6 border-b border-white/10 pb-10 lg:grid-cols-12 lg:items-end"
+          >
+            <div class="lg:col-span-7">
+              <p
+                class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted"
               >
-            </h2>
+                03 / Stack
+              </p>
+              <h2
+                class="text-5xl font-bold leading-[0.92] tracking-[-0.05em] md:text-7xl"
+              >
+                Tools we
+                <span class="font-serif font-normal italic text-brand-light"
+                  >trust</span
+                >
+              </h2>
+            </div>
           </div>
 
-          <div class="mt-12 grid gap-10 lg:grid-cols-12">
-            <div data-reveal class="lg:col-span-4">
-              <div class="lg:sticky lg:top-28">
-                <h3 class="text-3xl font-semibold tracking-tight">Backend</h3>
-                <p class="mt-2 max-w-xs text-muted">
-                  Boring, battle-tested Rails. Fast to ship, easy to maintain.
-                </p>
-                <p
-                  class="mt-6 font-mono text-7xl font-medium tracking-tighter text-pink-500/90"
-                >
-                  20
-                </p>
+          <div class="mt-12 grid gap-16">
+            <div>
+              <h3 class="text-2xl font-semibold tracking-tight">Backend</h3>
+              <ul class="tools mt-6">
+                <li class="tool" title="Ruby on Rails">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="#D30001"
+                    role="img"
+                    aria-label="Ruby on Rails"
+                  >
+                    <path
+                      d="M.741 19.365h8.36s-1.598-7.291 3.693-10.243l.134-.066c1.286-.637 4.907-2.431 10.702 1.854.19-.159.37-.286.37-.286s-5.503-5.492-11.63-4.878c-3.079.275-6.867 3.079-9.09 6.783C1.058 16.233.741 19.365.741 19.365Zm8.804-.783a10.682 10.682 0 0 1-.127-1.333l1.143.412c.063.498.159.963.254 1.376l-1.27-.455Zm-7.799-4.317L.529 13.82c-.201.455-.423.984-.529 1.27l1.217.444c.137-.359.36-.878.529-1.269Zm7.831.296.857.677c.042-.413.116-.825.222-1.238l-.762-.603c-.137.391-.233.783-.317 1.164Zm2.042-2.646-.508-.762c.191-.243.413-.486.656-.709l.476.72a5.958 5.958 0 0 0-.624.751ZM4.19 8.878l.752.656c-.254.265-.498.551-.72.836l-.815-.698c.244-.265.508-.529.783-.794Zm9.799 1.027-.243-.73c.265-.117.571-.233.931-.339l.233.698a6.82 6.82 0 0 0-.921.371Zm3.122-.656.042-.667c.339.021.688.064 1.048.138l-.042.656a5.859 5.859 0 0 0-1.048-.127ZM8.942 6.392l-.476-.731c-.265.138-.54.286-.826.455l.487.741c.275-.169.54-.328.815-.465Zm9.217-.053.042-.709c-.095-.053-.36-.18-1.026-.371l-.043.699c.349.116.688.243 1.027.381ZM13.238 5.28h.106l-.212-.645c-.328 0-.666.021-1.016.063l.201.625a8.87 8.87 0 0 1 .921-.043Z"
+                    />
+                  </svg>
+                </li>
+                <li class="tool" title="PostgreSQL">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="#4169E1"
+                    role="img"
+                    aria-label="PostgreSQL"
+                  >
+                    <path
+                      d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"
+                    />
+                  </svg>
+                </li>
+                <li class="tool" title="Redis">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="#FF4438"
+                    role="img"
+                    aria-label="Redis"
+                  >
+                    <path
+                      d="M22.71 13.145c-1.66 2.092-3.452 4.483-7.038 4.483-3.203 0-4.397-2.825-4.48-5.12.701 1.484 2.073 2.685 4.214 2.63 4.117-.133 6.94-3.852 6.94-7.239 0-4.05-3.022-6.972-8.268-6.972-3.752 0-8.4 1.428-11.455 3.685C2.59 6.937 3.885 9.958 4.35 9.626c2.648-1.904 4.748-3.13 6.784-3.744C8.12 9.244.886 17.05 0 18.425c.1 1.261 1.66 4.648 2.424 4.648.232 0 .431-.133.664-.365a100.49 100.49 0 0 0 5.54-6.765c.222 3.104 1.748 6.898 6.014 6.898 3.819 0 7.604-2.756 9.33-8.965.2-.764-.73-1.361-1.261-.73zm-4.349-5.013c0 1.959-1.926 2.922-3.685 2.922-.941 0-1.664-.247-2.235-.568 1.051-1.592 2.092-3.225 3.21-4.973 1.972.334 2.71 1.43 2.71 2.619z"
+                    />
+                  </svg>
+                </li>
+                <li class="tool" title="Sidekiq">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="#B1003E"
+                    role="img"
+                    aria-label="Sidekiq"
+                  >
+                    <path
+                      d="M9.639 23.767C4.145 22.67 0 17.815 0 12 0 5.377 5.377 0 12 0c4.47 0 8.373 2.449 10.437 6.078-.159.124-.425.289-.625.467-.183.162-.566.362-1.149.598-.366-.328-.607-.465-.722-.411-.174.081-1.435.742-2.023.919s-2.621 1.601-3.156 1.734c-.534.132-.984.284-1.218.461-.234.176-.526.105-.857.14-.167.018-.435.303-.924.434-.062.06-.114.163-.156.308-.328.957-.564 1.586-.711 1.887-.146.3-.407.711-.784 1.232.312.356.467.6.467.733 0 .2-.034 1.332-.143 1.863-.072.353-.145 2.126-.22 5.317 0 .554-.055.896-.166 1.028-.167.197-.361.727-.361.871 0 .026-.019.064-.05.108M22.747 6.659C23.549 8.268 24 10.082 24 12c0 6.623-5.377 12-12 12-.53 0-1.052-.034-1.564-.101.26-.328.445-.295.597-.434.151-.139.425-.514.288-.677-.092-.109-.137-.347-.137-.713.207-.122.365-.184.472-.184.161 0 .03-.574.239-1.178.14-.402.471-2.497.996-6.286.321-.946.539-1.465.653-1.556s.568-.477 1.363-1.156c1.262-.781 1.966-1.235 2.111-1.361.219-.19 2.354-.798 2.646-1.185.195-.258.608-.556 1.241-.895v-.241c.398-.137.66-.205.783-.205.186 0 .435.113.567-.177.133-.291.046-.615.231-.767.075-.061.169-.141.261-.225M9.253 13.361c-.02.045-.029.074-.026.081-.047.233-.019.481 0 .615.104.721-.598.905-.598.905l.37.319c.744-.136.744-1.083.744-1.083-.035-.131-.07-.56-.052-.678.002.001.436-.513.81-1.309.192-.409.374-.921.498-1.258.12-.326.143-.536.125-.595 0 .02-.219-.072-.428-.129 0-.004.001-.007.001-.011l-.376-.345c.899-.346 1.41-.598 1.533-.757.184-.238.516-.958.516-1.231 0-.181.027-.812.08-1.891-.526.066-.832.066-.92 0-.132-.099-.256-.493-.256-.826 0-.221-.068-.52-.205-.896l-.372-.103c-.056-.276-.115-.415-.178-.415q-.093 0-.198.198c-.079.303-.118.492-.118.566 0 .11-.08.424.118.65.132.151.288.427.466.826-.111.409-.111.669 0 .781.167.167 0 .388 0 .516q0 .1275-.09.594c-1.023.177-1.608.236-1.757.177s-.384.005-.706.193l-.409.392c.07-.302.07-.525 0-.666-.106-.213-.165-.347-.165-.54 0-.08-.111-.264-.111-.397 0-.054.015-.144.045-.269l-.291-.276c.068-.003.107-.023.115-.058q.0135-.0525-.189-.141c-.956.048-1.579.237-1.87.568-.291.33-.313.792-.067 1.387.172.283.32.491.446.623.126.131.319.272.58.422l-.343.195-.237.723-.576 1.053-.959 2.359-.185.564c.124.733.234 1.142.329 1.226.094.084.267.118.519.103.253.282.417.382.493.302.03-.032.078-.079.056-.234-.01-.07-.107-.205-.099-.296.007-.087.089-.185.116-.373.011-.081.011-.238 0-.469l1.519-1.556.874.185 1.154.205z"
+                    />
+                  </svg>
+                </li>
+                <li class="tool" title="Meilisearch">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="#FF5CAA"
+                    role="img"
+                    aria-label="Meilisearch"
+                  >
+                    <path
+                      d="m6.505 18.998 4.434-11.345a4.168 4.168 0 0 1 3.882-2.651h2.674l-4.434 11.345a4.169 4.169 0 0 1-3.883 2.651H6.505Zm6.505 0 4.434-11.345a4.169 4.169 0 0 1 3.883-2.651H24l-4.434 11.345a4.168 4.168 0 0 1-3.882 2.651H13.01Zm-13.01 0L4.434 7.653a4.168 4.168 0 0 1 3.882-2.651h2.674L6.556 16.347a4.169 4.169 0 0 1-3.883 2.651H0Z"
+                    />
+                  </svg>
+                </li>
+                <li class="tool" title="Stripe">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="#635BFF"
+                    role="img"
+                    aria-label="Stripe"
+                  >
+                    <path
+                      d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"
+                    />
+                  </svg>
+                </li>
+                <li class="tool" title="PayPal">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="#ffffff"
+                    role="img"
+                    aria-label="PayPal"
+                  >
+                    <path
+                      d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"
+                    />
+                  </svg>
+                </li>
+              </ul>
+              <ul class="mt-8 grid sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+                <li class="stack-row">
+                  <span>Rails 8</span><span>Core framework</span>
+                </li>
+                <li class="stack-row">
+                  <span>PostgreSQL</span><span>Preferred database</span>
+                </li>
+                <li class="stack-row">
+                  <span>Propshaft</span><span>Asset pipeline</span>
+                </li>
+                <li class="stack-row">
+                  <span>Kredis</span><span>Redis adapter</span>
+                </li>
+                <li class="stack-row">
+                  <span>Blueprinter + Oj</span><span>JSON serializer</span>
+                </li>
+                <li class="stack-row">
+                  <span>HTTParty</span><span>HTTP client</span>
+                </li>
+                <li class="stack-row">
+                  <span>Solid Cache</span><span>Caching</span>
+                </li>
+                <li class="stack-row">
+                  <span>ImgProxy + Blurhash</span><span>Image processing</span>
+                </li>
+                <li class="stack-row">
+                  <span>ViewComponents</span><span>UI components</span>
+                </li>
+                <li class="stack-row">
+                  <span>Devise</span><span>Authentication</span>
+                </li>
+                <li class="stack-row">
+                  <span>Pundit</span><span>Authorization</span>
+                </li>
+                <li class="stack-row">
+                  <span>Prawn</span><span>PDF generation</span>
+                </li>
+                <li class="stack-row">
+                  <span>GoodJob / Sidekiq</span><span>Background jobs</span>
+                </li>
+                <li class="stack-row">
+                  <span>S3 / R2 / Exoscale</span><span>File storage</span>
+                </li>
+                <li class="stack-row">
+                  <span>Ransack + Pagy</span
+                  ><span>Filters &amp; pagination</span>
+                </li>
+                <li class="stack-row">
+                  <span>Meilisearch / Manticore</span
+                  ><span>Full-text search</span>
+                </li>
+                <li class="stack-row">
+                  <span>Stripe / PayPal</span><span>Payments</span>
+                </li>
+                <li class="stack-row">
+                  <span>MotorAdmin / ActiveAdmin</span><span>Admin panels</span>
+                </li>
+              </ul>
+            </div>
+            <div class="grid gap-16 md:grid-cols-2 md:gap-10">
+              <div class="">
+                <h3 class="text-2xl font-semibold tracking-tight">
+                  Frontend &amp; mobile
+                </h3>
+                <ul class="tools mt-6">
+                  <li class="tool" title="React">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#61DAFB"
+                      role="img"
+                      aria-label="React"
+                    >
+                      <path
+                        d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"
+                      />
+                    </svg>
+                  </li>
+                  <li class="tool" title="TypeScript">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#3178C6"
+                      role="img"
+                      aria-label="TypeScript"
+                    >
+                      <path
+                        d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"
+                      />
+                    </svg>
+                  </li>
+                  <li class="tool" title="Next.js">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#ffffff"
+                      role="img"
+                      aria-label="Next.js"
+                    >
+                      <path
+                        d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"
+                      />
+                    </svg>
+                  </li>
+                  <li class="tool" title="Tailwind CSS">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#06B6D4"
+                      role="img"
+                      aria-label="Tailwind CSS"
+                    >
+                      <path
+                        d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"
+                      />
+                    </svg>
+                  </li>
+                  <li class="tool" title="iOS">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#ffffff"
+                      role="img"
+                      aria-label="iOS"
+                    >
+                      <path
+                        d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+                      />
+                    </svg>
+                  </li>
+                  <li class="tool" title="Android">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#3DDC84"
+                      role="img"
+                      aria-label="Android"
+                    >
+                      <path
+                        d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"
+                      />
+                    </svg>
+                  </li>
+                </ul>
+                <ul class="mt-8">
+                  <li class="stack-row">
+                    <span>React</span><span>Web apps</span>
+                  </li>
+                  <li class="stack-row">
+                    <span>React Native</span><span>iOS &amp; Android</span>
+                  </li>
+                  <li class="stack-row">
+                    <span>TypeScript</span><span>Preferred JS flavour</span>
+                  </li>
+                  <li class="stack-row">
+                    <span>Next.js / TanStack / Astro</span
+                    ><span>React frameworks</span>
+                  </li>
+                  <li class="stack-row">
+                    <span>Tailwind</span><span>Preferred styling</span>
+                  </li>
+                  <li class="stack-row">
+                    <span>Stimulus / Hotwire</span
+                    ><span>Non-React front ends</span>
+                  </li>
+                  <li class="stack-row">
+                    <span>Prettier / ESLint</span
+                    ><span>Formatting &amp; linting</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="">
+                <h3 class="text-2xl font-semibold tracking-tight">
+                  AI &amp; automation
+                </h3>
+                <ul class="tools mt-6">
+                  <li class="tool" title="Claude">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#D97757"
+                      role="img"
+                      aria-label="Claude"
+                    >
+                      <path
+                        d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"
+                      />
+                    </svg>
+                  </li>
+                  <li class="tool" title="Model Context Protocol">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#ffffff"
+                      role="img"
+                      aria-label="Model Context Protocol"
+                    >
+                      <path
+                        d="M13.85 0a4.16 4.16 0 0 0-2.95 1.217L1.456 10.66a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l9.442-9.442a2.49 2.49 0 0 1 3.541 0 2.49 2.49 0 0 1 0 3.541L8.59 12.97l-.1.1a.835.835 0 0 0 0 1.18.835.835 0 0 0 1.18 0l.1-.098 7.03-7.034a2.49 2.49 0 0 1 3.542 0l.049.05a2.49 2.49 0 0 1 0 3.54l-8.54 8.54a1.96 1.96 0 0 0 0 2.755l1.753 1.753a.835.835 0 0 0 1.18 0 .835.835 0 0 0 0-1.18l-1.753-1.753a.266.266 0 0 1 0-.394l8.54-8.54a4.185 4.185 0 0 0 0-5.9l-.05-.05a4.16 4.16 0 0 0-2.95-1.218c-.2 0-.401.02-.6.048a4.17 4.17 0 0 0-1.17-3.552A4.16 4.16 0 0 0 13.85 0m0 3.333a.84.84 0 0 0-.59.245L6.275 10.56a4.186 4.186 0 0 0 0 5.902 4.186 4.186 0 0 0 5.902 0L19.16 9.48a.835.835 0 0 0 0-1.18.835.835 0 0 0-1.18 0l-6.985 6.984a2.49 2.49 0 0 1-3.54 0 2.49 2.49 0 0 1 0-3.54l6.983-6.985a.835.835 0 0 0 0-1.18.84.84 0 0 0-.59-.245"
+                      />
+                    </svg>
+                  </li>
+                  <li class="tool" title="PostgreSQL">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#4169E1"
+                      role="img"
+                      aria-label="PostgreSQL"
+                    >
+                      <path
+                        d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"
+                      />
+                    </svg>
+                  </li>
+                  <li class="tool" title="Meilisearch">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="#FF5CAA"
+                      role="img"
+                      aria-label="Meilisearch"
+                    >
+                      <path
+                        d="m6.505 18.998 4.434-11.345a4.168 4.168 0 0 1 3.882-2.651h2.674l-4.434 11.345a4.169 4.169 0 0 1-3.883 2.651H6.505Zm6.505 0 4.434-11.345a4.169 4.169 0 0 1 3.883-2.651H24l-4.434 11.345a4.168 4.168 0 0 1-3.882 2.651H13.01Zm-13.01 0L4.434 7.653a4.168 4.168 0 0 1 3.882-2.651h2.674L6.556 16.347a4.169 4.169 0 0 1-3.883 2.651H0Z"
+                      />
+                    </svg>
+                  </li>
+                </ul>
+                <ul class="mt-8">
+                  <li class="stack-row">
+                    <span>Claude &amp; OpenAI APIs</span
+                    ><span>Language models</span>
+                  </li>
+                  <li class="stack-row">
+                    <span>Tool calling &amp; MCP</span
+                    ><span>Agents that act</span>
+                  </li>
+                  <li class="stack-row">
+                    <span>pgvector embeddings</span><span>Semantic search</span>
+                  </li>
+                  <li class="stack-row">
+                    <span>Meilisearch hybrid</span
+                    ><span>Semantic + keyword</span>
+                  </li>
+                  <li class="stack-row">
+                    <span>PR &amp; project tool automation</span
+                    ><span>Pull requests, tickets &amp; boards</span>
+                  </li>
+                </ul>
               </div>
             </div>
-            <ol
-              data-reveal
-              style="--d: 80ms"
-              class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8"
-            >
-              <li class="stack-item">
-                <span class="idx">01</span>
-                <div>
-                  <p class="name">Rails 7.x</p>
-                  <p class="text-sm text-muted">Core framework</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">02</span>
-                <div>
-                  <p class="name">PostgreSQL</p>
-                  <p class="text-sm text-muted">Preferred database</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">03</span>
-                <div>
-                  <p class="name">Propshaft</p>
-                  <p class="text-sm text-muted">Static asset management</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">04</span>
-                <div>
-                  <p class="name">Kredis</p>
-                  <p class="text-sm text-muted">Redis adapter</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">05</span>
-                <div>
-                  <p class="name">Blueprinter (with Oj)</p>
-                  <p class="text-sm text-muted">JSON serializer</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">06</span>
-                <div>
-                  <p class="name">HTTParty</p>
-                  <p class="text-sm text-muted">HTTP client</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">07</span>
-                <div>
-                  <p class="name">Solid Cache</p>
-                  <p class="text-sm text-muted">Rails caching solution</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">08</span>
-                <div>
-                  <p class="name">ImgProxy (with Blurhash)</p>
-                  <p class="text-sm text-muted">On-demand image processing</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">09</span>
-                <div>
-                  <p class="name">ViewComponents</p>
-                  <p class="text-sm text-muted">Rails component framework</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">10</span>
-                <div>
-                  <p class="name">Devise</p>
-                  <p class="text-sm text-muted">Authentication</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">11</span>
-                <div>
-                  <p class="name">Pundit</p>
-                  <p class="text-sm text-muted">Authorization</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">12</span>
-                <div>
-                  <p class="name">Prawn</p>
-                  <p class="text-sm text-muted">PDF generation</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">13</span>
-                <div>
-                  <p class="name">GoodJob / Sidekiq</p>
-                  <p class="text-sm text-muted">Background processing</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">14</span>
-                <div>
-                  <p class="name">S3 / Exoscale</p>
-                  <p class="text-sm text-muted">Image storage</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">15</span>
-                <div>
-                  <p class="name">Ransack + Pagy</p>
-                  <p class="text-sm text-muted">
-                    Searching, filtering, and pagination
-                  </p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">16</span>
-                <div>
-                  <p class="name">Meilisearch / Manticore</p>
-                  <p class="text-sm text-muted">Full-text search servers</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">17</span>
-                <div>
-                  <p class="name">WordPress Development</p>
-                  <p class="text-sm text-muted">Sites, themes &amp; plugins</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">18</span>
-                <div>
-                  <p class="name">Stripe / PayPal</p>
-                  <p class="text-sm text-muted">Payments</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">19</span>
-                <div>
-                  <p class="name">MotorAdmin / ActiveAdmin</p>
-                  <p class="text-sm text-muted">Administration system</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">20</span>
-                <div>
-                  <p class="name">And more…</p>
-                  <p class="text-sm text-muted">So much more :)</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-
-          <div class="mt-20 grid gap-10 lg:grid-cols-12">
-            <div data-reveal class="lg:col-span-4">
-              <div class="lg:sticky lg:top-28">
-                <h3 class="text-3xl font-semibold tracking-tight">Frontend</h3>
-                <p class="mt-2 max-w-xs text-muted">
-                  Typed React on web and mobile, styled with Tailwind.
-                </p>
-                <p
-                  class="mt-6 font-mono text-7xl font-medium tracking-tighter text-pink-500/90"
-                >
-                  08
-                </p>
-              </div>
-            </div>
-            <ol
-              data-reveal
-              style="--d: 80ms"
-              class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8"
-            >
-              <li class="stack-item">
-                <span class="idx">01</span>
-                <div>
-                  <p class="name">React</p>
-                  <p class="text-sm text-muted">Core framework</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">02</span>
-                <div>
-                  <p class="name">React Native</p>
-                  <p class="text-sm text-muted">Mobile apps</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">03</span>
-                <div>
-                  <p class="name">Tailwind</p>
-                  <p class="text-sm text-muted">Preferred styling</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">04</span>
-                <div>
-                  <p class="name">Stimulus / Hotwire</p>
-                  <p class="text-sm text-muted">Non-react frameworks</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">05</span>
-                <div>
-                  <p class="name">TypeScript</p>
-                  <p class="text-sm text-muted">Preferred JS flavor</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">06</span>
-                <div>
-                  <p class="name">NextJS</p>
-                  <p class="text-sm text-muted">React framework</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">07</span>
-                <div>
-                  <p class="name">Prettier / ESLint</p>
-                  <p class="text-sm text-muted">Formatting and linting</p>
-                </div>
-              </li>
-              <li class="stack-item">
-                <span class="idx">08</span>
-                <div>
-                  <p class="name">And more…</p>
-                  <p class="text-sm text-muted">So much more :)</p>
-                </div>
-              </li>
-            </ol>
           </div>
         </div>
       </section>
@@ -1344,55 +2152,41 @@
       <!-- CONTACT -->
       <section
         id="contact"
-        class="relative overflow-hidden bg-[radial-gradient(120%_120%_at_100%_0%,#ec4899_0%,#be185d_40%,#831843_100%)]"
+        class="relative overflow-hidden bg-[radial-gradient(120%_120%_at_100%_0%,#ff4f93_0%,#d20257_42%,#5c0427_100%)]"
       >
-        <div
-          class="pointer-events-none absolute -bottom-64 -right-40 h-[36rem] w-[36rem] rounded-full border border-white/15"
-          aria-hidden="true"
-        ></div>
-        <div
-          class="pointer-events-none absolute -bottom-40 -right-16 h-[24rem] w-[24rem] rounded-full border border-white/15"
-          aria-hidden="true"
-        ></div>
-
         <div
           class="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36"
         >
           <p
-            data-reveal
             class="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-white/70"
           >
-            [ 03 — Contact ]
+            04 / Contact
           </p>
           <h2
-            data-reveal
-            style="--d: 80ms"
-            class="text-[clamp(3.25rem,11vw,11rem)] font-extrabold leading-[0.85] tracking-[-0.06em] text-white"
+            class="text-[clamp(3.25rem,10vw,10rem)] font-extrabold leading-[0.88] tracking-[-0.06em] text-white"
           >
-            Let's build<br />
+            Have a project?<br />
             <span class="font-serif font-normal italic tracking-[-0.03em]"
-              >something</span
+              >Let's</span
             >
-            <span class="text-ink">good.</span>
+            <span class="text-ink">talk.</span>
           </h2>
 
           <div
-            data-reveal
-            style="--d: 160ms"
             class="mt-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
           >
             <p class="max-w-md text-xl leading-snug text-white/85">
-              Open for freelancing and startup work, from first commit to
-              production.
+              Web app, mobile app or AI agent: send a message with what you
+              need.
             </p>
             <a
-              class="group inline-flex items-center gap-3 self-start rounded-full bg-ink py-3 pl-3 pr-7 text-lg font-medium text-white transition-transform duration-300 hover:-translate-y-0.5 md:self-auto"
+              class="btn group inline-flex items-center gap-3 self-start rounded-full bg-ink py-3 pl-3 pr-7 text-lg font-medium text-white md:self-auto"
               href="https://www.linkedin.com/in/kristian-gerardsson/"
               target="_blank"
               rel="noopener noreferrer"
             >
               <span
-                class="grid h-11 w-11 place-items-center rounded-full bg-white text-ink transition-colors group-hover:bg-pink-300"
+                class="grid h-11 w-11 place-items-center rounded-full bg-white text-ink transition-colors group-hover:bg-brand-soft"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -1412,43 +2206,33 @@
                   <circle cx="4" cy="4" r="2"></circle>
                 </svg>
               </span>
-              Connect on LinkedIn
+              Message me on LinkedIn
             </a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="border-t border-white/10">
-      <div
-        class="mx-auto flex max-w-[1400px] flex-col gap-4 px-5 py-8 font-mono text-xs uppercase tracking-widest text-muted md:flex-row md:items-center md:justify-between md:px-10"
-      >
-        <p>&copy; <span id="year">2026</span> Frexity. Made in Hong Kong</p>
-        <p class="flex items-center gap-2">
-          <span class="h-1.5 w-1.5 rounded-full bg-pink-500"></span>
-          HK <span id="hk-time" class="text-paper">--:--</span>
-        </p>
-        <a href="#top" class="transition-colors hover:text-pink-300"
-          >Back to top ↑</a
+    <footer class="overflow-hidden">
+      <div class="mx-auto max-w-[1400px] px-5 py-8 md:px-10">
+        <div
+          class="flex flex-col gap-4 font-mono text-xs uppercase tracking-widest text-muted md:flex-row md:items-center md:justify-between"
         >
+          <p class="flex items-center gap-3">
+            <img src="public/logo.png" alt="" class="h-6 w-6 rounded-md" />
+            &copy; <span id="year">2026</span> Frexity. Made in Hong Kong
+          </p>
+          <a
+            href="#top"
+            class="inline-flex h-11 items-center self-start transition-colors hover:text-brand-soft md:self-auto"
+            >Back to top ↑</a
+          >
+        </div>
       </div>
     </footer>
 
     <script>
-      const reveal = new IntersectionObserver(
-        (entries) =>
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return
-            entry.target.classList.add('in')
-            reveal.unobserve(entry.target)
-          }),
-        { threshold: 0.12 }
-      )
-      document
-        .querySelectorAll('[data-reveal]')
-        .forEach((el) => reveal.observe(el))
-
-      document.querySelectorAll('.card').forEach((card) => {
+      document.querySelectorAll('.work').forEach((card) => {
         card.addEventListener('pointermove', (e) => {
           const rect = card.getBoundingClientRect()
           card.style.setProperty('--x', `${e.clientX - rect.left}px`)
@@ -1456,15 +2240,9 @@
         })
       })
 
-      const hkTime = document.getElementById('hk-time')
-      const hkFormat = new Intl.DateTimeFormat('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone: 'Asia/Hong_Kong',
-      })
-      const tick = () => (hkTime.textContent = hkFormat.format(new Date()))
-      tick()
-      setInterval(tick, 30000)
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('svg').forEach((s) => s.pauseAnimations?.())
+      }
 
       document.getElementById('year').textContent = new Date().getFullYear()
     </script>
